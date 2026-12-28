@@ -1,0 +1,612 @@
+/* Character, producer, staff and release-credit pages. */
+
+/* Character, producer and staff pages */
+/* same header as a novel: big name, original name under it, a quiet report link */
+main > article:is(.staffpage, :has(> .itemmsg ~ .chardetails), :not(:has(#searchtabs)):has(+ nav + article > :is(.prodvns, .releases))) {
+  > p.itemmsg {
+    margin: 0;
+    padding: 8px 0 0 24px;
+    font-size: 13px;
+    font-style: normal;
+    &, a {
+      color: var(--grayedout);
+    }
+    a:hover {
+      color: var(--link);
+    }
+  }
+  > h1 {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+  }
+  > h2.alttitle {
+    margin: 6px 0 0;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--alttitle);
+  }
+}
+
+/* character: portrait on the left, story first, then the facts */
+p.chardetailopts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  width: auto;
+  margin: 20px 0 24px;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  a, a:last-child {
+    margin: 0 0 -1px;
+    padding: 8px 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--sf-dim);
+    &:hover {
+      color: #fff;
+      border-bottom-color: #5a5e6b;
+    }
+    &.checked {
+      color: var(--link);
+      border-bottom-color: var(--link);
+    }
+  }
+  > small {
+    display: none;
+  }
+  > small + a:last-child {
+    margin-left: auto;
+  }
+}
+
+main > article:has(> .itemmsg ~ .chardetails) {
+  > .clearfloat, .chardetails > .clearfloat {
+    display: none;
+  }
+  > h2.alttitle:has(+ .chardetails), > h1:has(+ .chardetails) {
+    margin-bottom: 24px;
+  }
+  > .chardetails {
+    display: flex;
+    align-items: flex-start;
+    gap: 36px;
+    width: auto;
+    margin: 0;
+    > .charimg {
+      float: none;
+      flex: 0 0 240px;
+      width: 240px;
+      margin: 0;
+    }
+  }
+  .charimg:not(:has(img)) {
+    display: grid;
+    place-content: center;
+    aspect-ratio: 4 / 5;
+    border-radius: 10px;
+    background: #17181d;
+    border: 1px solid var(--border);
+    box-sizing: border-box;
+    font-size: 13px;
+    color: var(--grayedout);
+  }
+  .charimg .imghover:has(img) {
+    width: 100% !important;
+    height: auto !important;
+  }
+  .charimg img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+  > .chardetails > table {
+    float: none;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    display: block;
+    > thead, > tbody {
+      display: flex;
+      flex-direction: column;
+    }
+    > * > tr {
+      display: flex;
+      gap: 24px;
+      background: none !important;
+    }
+    /* the name is the page title already, keep only sex and blood type */
+    > thead > tr {
+      order: -1;
+    }
+    > thead td {
+      padding: 0 0 10px;
+      font-size: 14px;
+      color: var(--sf-dim);
+      > span:first-child, > small {
+        display: none;
+      }
+    }
+    > tbody > tr {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      &:last-child {
+        border-bottom: 0;
+      }
+      > td {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0;
+        font-size: 14px;
+        line-height: 21px;
+        color: var(--sf-dim);
+      }
+      > td.key {
+        flex: 0 0 120px;
+        width: auto;
+        font-size: 13px;
+        color: var(--grayedout);
+        a {
+          color: inherit;
+          &:hover {
+            color: var(--link);
+          }
+        }
+      }
+    }
+    > tbody > tr > td:not(.key, .chardesc) a {
+      color: var(--maintext);
+      &:hover {
+        color: var(--link);
+      }
+    }
+    > tbody > tr.nostripe:has(> .chardesc) {
+      order: -1;
+      padding: 0 0 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .chardesc {
+      max-width: 720px;
+      h2 {
+        display: none;
+      }
+      p {
+        max-height: none;
+        overflow: visible;
+        mask-image: none;
+        padding: 0;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #d0d2da;
+      }
+    }
+  }
+}
+
+/* other versions of the character: the same cards as on a novel's character tab */
+main > article:has(> .itemmsg ~ .chardetails) ~ article:has(> .chardetails) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 540px), 1fr));
+  gap: 16px;
+  > h1 {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  > .clearfloat, .chardetails > .clearfloat {
+    display: none;
+  }
+  > .chardetails {
+    box-sizing: border-box;
+    display: flex;
+    gap: 20px;
+    width: auto;
+    margin: 0;
+    padding: 18px;
+    background: #17181d;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 13px;
+    &:only-of-type {
+      grid-column: 1 / -1;
+    }
+    &:is(:hover, :focus-within) {
+      border-color: #a8c7fa66;
+    }
+    > .charimg {
+      float: none;
+      flex: 0 0 160px;
+      width: 160px;
+      margin: 0;
+      color: var(--grayedout);
+      .imghover:has(img) {
+        width: 100% !important;
+        height: auto !important;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+      }
+    }
+    > table {
+      float: none;
+      flex: 1;
+      min-width: 0;
+      width: auto;
+      display: block;
+      > thead td {
+        padding: 0 0 8px;
+        color: var(--grayedout);
+      }
+      > tbody > tr {
+        background: none !important;
+        > td {
+          padding: 3px 0;
+          vertical-align: top;
+          color: var(--sf-dim);
+        }
+        > td.key {
+          width: 92px;
+          padding-right: 10px;
+          color: var(--grayedout);
+        }
+        > td:not(.key, .chardesc) a {
+          color: var(--maintext);
+          &:hover {
+            color: var(--link);
+          }
+        }
+      }
+    }
+  }
+}
+
+div.charquotes {
+  width: auto;
+  margin: 32px 0 0;
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 40px;
+    color: var(--maintext);
+  }
+  table, tbody {
+    display: block;
+  }
+  table {
+    border-top: 1px solid var(--secborder);
+  }
+  tr {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    background: none;
+  }
+  td {
+    padding: 0;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--sf-dim);
+    font-variant-numeric: tabular-nums;
+  }
+  td:first-child {
+    flex: 0 0 auto;
+    min-width: 72px;
+  }
+  td:last-child {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 900px;
+    color: var(--maintext);
+  }
+}
+
+@media (min-width: 900px) {
+  /* producer and staff: facts on the left, the text beside them */
+  main > article:not(:has(#searchtabs)):has(+ nav + article > :is(.prodvns, .releases)),
+  main > article.staffpage {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 720px) 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 48px;
+    > h1, > h2.alttitle {
+      grid-column: 1 / 3;
+    }
+    > p.itemmsg {
+      grid-column: 3;
+      grid-row: 1;
+      float: none;
+      padding: 14px 0 0;
+      text-align: right;
+      white-space: nowrap;
+    }
+    > h2.alttitle {
+      grid-row: 2;
+    }
+    > :is(p.center, table) {
+      grid-column: 1;
+      grid-row: 3;
+    }
+    > p.center + p.center {
+      grid-row: 4;
+      align-self: start;
+    }
+    > div.description {
+      grid-column: 2 / 4;
+      grid-row: 3 / 5;
+      max-width: 720px;
+    }
+  }
+}
+
+main > article:not(:has(#searchtabs)):has(+ nav + article > :is(.prodvns, .releases)) > p.center {
+  margin: 20px 0 0;
+  text-align: left;
+  font-size: 13px;
+  line-height: 23px;
+  color: var(--sf-dim);
+  a {
+    color: var(--maintext);
+    &:hover {
+      color: var(--link);
+    }
+  }
+  + p.center > br:first-child {
+    display: none;
+  }
+  + p.center {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+}
+
+main > article:is(.staffpage, :not(:has(#searchtabs)):has(+ nav + article > :is(.prodvns, .releases))) > div.description {
+  width: auto;
+  margin: 20px 0 0 !important;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #d0d2da;
+}
+
+main > article.staffpage > table.stripe {
+  width: auto;
+  margin: 20px 0 0;
+  display: block;
+  align-self: start;
+  > thead, > tbody {
+    display: block;
+  }
+  > * > tr {
+    display: flex;
+    gap: 16px;
+    background: none !important;
+  }
+  > thead td {
+    padding: 0 0 6px;
+    color: var(--sf-dim);
+    > span:first-child, > small {
+      display: none;
+    }
+  }
+  > tbody > tr {
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+  }
+  > tbody > tr > td {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+    font-size: 13px;
+    line-height: 21px;
+    color: var(--sf-dim);
+    a {
+      color: var(--maintext);
+      &:hover {
+        color: var(--link);
+      }
+    }
+  }
+  > tbody > tr > td:first-child {
+    flex: 0 0 76px;
+    color: var(--grayedout);
+  }
+  > tbody > tr > td:last-child > br {
+    display: none;
+  }
+  > tbody > tr > td:last-child > a {
+    display: inline-block;
+    margin-right: 14px;
+  }
+  table.aliases td {
+    background: none;
+    line-height: 21px;
+  }
+}
+
+/* novels by a producer */
+main .prodvns {
+  margin: 0;
+  padding: 0;
+  > li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-sizing: border-box;
+    min-height: 42px;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--border);
+    &:is(:hover, :focus-within) {
+      background: #17181d;
+    }
+    > a {
+      flex: 1 1 0;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--maintext);
+      &:hover {
+        color: var(--link);
+      }
+    }
+  }
+  li > span:first-child {
+    width: 86px;
+    padding: 0;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 13px;
+    color: var(--sf-dim);
+    font-variant-numeric: tabular-nums;
+  }
+  li > span:last-child {
+    padding: 0;
+    font-size: 13px;
+  }
+  .ulist-widget-icon {
+    padding: 0;
+  }
+}
+
+main:not(:has(#searchtabs)) > nav + article:has(> :is(.prodvns, .releases)) {
+  padding-top: 0;
+  > h1 {
+    display: none;
+  }
+}
+
+/* its releases, grouped by novel */
+main article:has(> .releases) > .releases {
+  tr.vn {
+    margin-top: 26px;
+    padding-block: 0 8px;
+    border-bottom-color: var(--secborder);
+    &:first-child {
+      margin-top: 0;
+    }
+    &:is(:hover, :focus-within) {
+      background: none !important;
+    }
+    > td {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      font-size: 16px;
+      font-weight: 600;
+      > a {
+        color: var(--maintext);
+        &:hover {
+          color: var(--link);
+        }
+      }
+      .ulist-widget-icon {
+        padding: 0;
+      }
+    }
+  }
+  tr > td.tc_prod {
+    order: 3;
+    width: 72px;
+    font-size: 12px;
+    color: var(--grayedout);
+  }
+  tr > td:is(.tc3, .tc_icons) {
+    text-align: left;
+  }
+  &:has(tr.vn) tr > td.tc_icons {
+    width: 132px;
+  }
+  tr.vn:first-child {
+    margin-top: 12px;
+  }
+}
+
+/* credits and voiced characters */
+main > nav:has(+ .staffroles) > h1 {
+  color: var(--maintext);
+  font-size: 18px;
+}
+
+main .staffroles > table {
+  tr > td.tc_ulist {
+    width: 18px;
+  }
+  tr > td.tc1 {
+    flex: 1.5 1 0;
+    min-width: 0;
+  }
+  tr > td.tc3 {
+    order: 1;
+    width: 104px;
+    white-space: normal;
+  }
+  tr > td.tc4 {
+    order: 2;
+    flex: .8 1 0;
+    min-width: 0;
+    white-space: normal;
+  }
+  tr > td.tc5 {
+    order: 3;
+    flex: 1.3 1 0;
+    min-width: 0;
+  }
+  tr > td.tc2 {
+    order: 4;
+    width: 82px;
+  }
+  tbody td.tc1 {
+    font-size: 14px;
+    color: var(--grayedout);
+  }
+  tbody td:is(.tc1, .tc3) > a {
+    color: var(--maintext);
+    &:hover {
+      color: var(--link);
+    }
+  }
+  tbody td.tc1 > a {
+    font-weight: 500;
+  }
+  &:has(tbody .tc3 > a) tr > td.tc3 {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  main > article:has(> .itemmsg ~ .chardetails) > .chardetails {
+    flex-direction: column;
+  }
+  main .staffroles > table tr > td:is(.tc4, .tc5) {
+    display: none;
+  }
+}
+
+@media (max-width: 1280px) {
+  main article:has(> .releases) > .releases:has(tr.vn) tr > td.tc_icons {
+    width: 92px;
+  }
+}
+
+@media (max-width: 760px) {
+  main article:has(> .releases) > .releases tr > td.tc_prod {
+    display: none;
+  }
+}
+
+main article:has(> .releases) > .releases thead tr > td.tc1 {
+  color: var(--grayedout);
+}

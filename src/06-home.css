@@ -1,0 +1,352 @@
+/* Home page. */
+
+/* Home page: releases as shelves of tiles, talk in columns below */
+main > article:has(> p.screenshots):has(+ .homepage) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: 48px;
+  margin-bottom: 36px;
+  > h1 {
+    grid-row: 2;
+    margin: 0 0 8px;
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  > p.description {
+    grid-row: 3;
+    max-width: 600px;
+    margin: 0 !important;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--sf-dim);
+    > br {
+      display: none;
+    }
+  }
+  > p.screenshots {
+    grid-area: 1 / 2 / 5 / 3;
+    display: grid;
+    grid-template-columns: repeat(4, 150px);
+    gap: 10px;
+    align-content: center;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+  > p.screenshots > a {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 8px;
+    background: var(--sf-surface);
+    box-shadow: 0 0 0 1px var(--border);
+    transition: box-shadow .15s;
+    > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      border: 0;
+      object-fit: cover;
+    }
+    &::after {
+      content: attr(title);
+      position: absolute;
+      inset: auto 0 0;
+      padding: 24px 9px 7px;
+      text-align: left;
+      background: linear-gradient(transparent, #000000d9);
+      color: #fff;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    &:is(:hover, :focus-visible) {
+      outline: 0;
+      box-shadow: 0 0 0 2px var(--link);
+    }
+  }
+}
+
+/* lists: releases and reviews first, then the talk, then the edits */
+main > .homepage {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 32px;
+  > article {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    order: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+    gap: 0 12px;
+  }
+  > article:has(> h1 > a[href^="/r"]) {
+    order: -2;
+  }
+  > article:has(> h1 > a[href^="/w"]) {
+    order: -1;
+  }
+  > article:nth-child(2) {
+    order: 2;
+  }
+  > article:has(> h1 > a[href^="/hist"]) {
+    order: 3;
+  }
+  > article > h1 {
+    flex: 1 1 0;
+    margin: 0;
+    font-size: 18px;
+    line-height: 40px;
+    color: var(--maintext);
+    a:hover {
+      color: var(--link);
+    }
+  }
+  > article > p.mainopts {
+    order: 1;
+    float: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    > small {
+      display: none;
+    }
+    > a {
+      margin: 0;
+      padding: 4px 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      font-size: 13px;
+      color: var(--sf-dim);
+      &:is(:hover, :focus-visible) {
+        color: var(--link);
+      }
+    }
+  }
+  > article > ul {
+    order: 2;
+    flex: 0 0 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--secborder);
+  }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 6px;
+    margin: 0;
+    padding: 9px 0 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--grayedout);
+    font-variant-numeric: tabular-nums;
+    &:is(:hover, :focus-within) {
+      background: #17181d;
+      box-shadow: -8px 0 #17181d, 8px 0 #17181d;
+    }
+  }
+  li > span {
+    display: contents;
+  }
+  li > span:not(:first-child) {
+    display: block;
+    padding: 0;
+    a {
+      color: var(--sf-dim);
+      &:hover {
+        color: var(--link);
+      }
+    }
+  }
+  li > span:first-child > a {
+    order: -1;
+    flex: 0 0 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 500;
+    color: var(--maintext);
+    &:hover {
+      color: var(--link);
+    }
+  }
+  li abbr {
+    text-decoration: none;
+  }
+  li abbr[class] {
+    margin: 0 -2px 0 0;
+    opacity: .8;
+  }
+  li b {
+    font-weight: 400 !important;
+    color: inherit !important;
+  }
+  /* edits keep their short type letter in front of the title */
+  > article:has(> h1 > a[href^="/hist"]) li > span:first-child {
+    display: block;
+    flex: 0 0 100%;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    line-height: 22px;
+    > a {
+      margin-left: 5px;
+      line-height: 22px;
+    }
+  }
+}
+
+main > .homepage > article:has(> h1 > a[href^="/r"]) {
+  grid-column: 1 / -1;
+  > ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 4px;
+    border: 0;
+  }
+  li {
+    position: relative;
+    display: block;
+    height: 116px;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--sf-surface);
+    box-shadow: 0 0 0 1px var(--border);
+    transition: box-shadow .15s;
+    &:is(:hover, :focus-within) {
+      background: #22242b;
+      box-shadow: 0 0 0 2px var(--link);
+    }
+  }
+  li > span:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: space-between;
+    height: 100%;
+    gap: 0 5px;
+  }
+  li > span:first-child > a {
+    flex: 0 0 100%;
+    order: -1;
+    height: 60px;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-height: 20px;
+    font-weight: 600;
+    &:focus-visible {
+      outline: 0;
+      background: none;
+      box-shadow: none;
+      color: var(--link);
+    }
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+}
+
+main > .homepage > article > h1 {
+  white-space: nowrap;
+  font-size: 17px;
+}
+
+main > .homepage > article:nth-child(2) {
+  column-gap: 6px;
+  > p.mainopts {
+    gap: 10px;
+    > a {
+      font-size: 12px;
+    }
+  }
+}
+
+main > .homepage > article:has(> h1 > a[href^="/r"]) li abbr[class] {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1360px) {
+  main > .homepage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1200px) {
+  main > .homepage > article:has(> h1 > a[href^="/r"]) li > span:first-child {
+    gap: 0 3px;
+  }
+  main > .homepage > article:has(> h1 > a[href^="/r"]) li {
+    padding-right: 8px;
+  }
+}
+
+@media (max-width: 1100px) {
+  main > article:has(> p.screenshots):has(+ .homepage) {
+    display: block;
+    > p.description {
+      max-width: 720px;
+    }
+    > p.screenshots {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 20px;
+    }
+  }
+  main > .homepage > article:has(> h1 > a[href^="/r"]) {
+    > ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    li {
+      height: 96px;
+      padding: 10px 14px;
+    }
+    li > span:first-child > a {
+      height: 40px;
+      -webkit-line-clamp: 2;
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  main > .homepage > article {
+    grid-column: 1 / -1;
+  }
+  main > article:has(> p.screenshots):has(+ .homepage) > p.screenshots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

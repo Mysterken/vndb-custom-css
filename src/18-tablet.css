@@ -1,0 +1,71 @@
+/* Sideways phones and upright tablets: the same zoom trick as phone.css, for a 784px wide page. */
+
+@media (pointer: coarse) and (min-device-width: 601px) and (max-device-width: 1000px) and (min-width: 900px), (pointer: coarse) and (max-device-width: 600px) and (aspect-ratio > 3/2) and (min-width: 900px) {
+  /* sideways phones and upright tablets: enlarge VNDB's 980px page to a 784px wide one */
+  html {
+    --vw: 784px;
+    zoom: 1.25;
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: none;
+    text-size-adjust: 100%;
+  }
+  /* VNDB's own narrow-window rules, which these screens never reach */
+  #mainmenu:not(:checked) ~ nav {
+    display: none;
+  }
+  body > header > nav > label {
+    visibility: visible;
+  }
+  #bgright {
+    display: none;
+  }
+  .threelayout {
+    flex-wrap: wrap;
+  }
+  .threelayout article {
+    min-width: 90%;
+  }
+  /* placed by script in real pixels: keep these at normal scale, enlarge what is inside */
+  #ds {
+    zoom: .8;
+    > div {
+      zoom: 1.25;
+    }
+  }
+  .ivview {
+    zoom: .8;
+    height: auto !important;
+    > div:last-child {
+      zoom: 1.25;
+    }
+  }
+  #vn-graph > svg {
+    zoom: .8;
+  }
+  /* novel page: the screenshots take the full width, the cover starts below them */
+  main:has(> article > .vndetails) > #screenshots#screenshots {
+    --sf-w: 752px ;
+  }
+  @supports (anchor-name: --a) {
+    main:has(> #screenshots):has(> nav > menu:first-child > li:first-child.tabselected) div.vndetails.vndetails {
+      padding-top: 202px !important;
+      > table > tbody > tr.nostripe:not(.nostripe ~ .nostripe) {
+        padding-top: 0;
+      }
+    }
+  }
+  main fieldset.search > #q {
+    flex: 1 1 200px !important;
+    width: 200px !important;
+  }
+  article.relgraph.relgraph {
+    box-sizing: border-box;
+    width: 100%;
+  }
+  main:has(.notifysettings) {
+    overflow-x: clip;
+  }
+  main .notifysettings.notifysettings {
+    margin-left: 12px !important;
+  }
+}

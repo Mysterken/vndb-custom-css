@@ -1,0 +1,736 @@
+/* Layouts for narrow windows, shared by many pages.
+   The build also turns each max-width query into the matching phone and tablet queries (see build.mjs). */
+
+@media (max-width: 640px) {
+  /* phone layouts: tables become stacked rows, nothing hidden, larger tap areas */
+  body > main {
+    min-width: 0 !important;
+  }
+  main > article, main > form, main > form > article {
+    min-width: 0;
+    max-width: 100%;
+  }
+  /* links in lists: the tap area grows, the layout does not */
+  main :is(td, li, dd, span, small, i, b) > a, main > footer a, main .itemmsg a {
+    padding-block: 5px;
+  }
+  main .docs :is(li, dd, span) > a {
+    padding-block: 2px;
+  }
+  main nav > menu:is(.browsetabs, .tableopts) > li > a {
+    padding-block: 10px !important;
+  }
+  main p.mainopts > a, .browseopts a, .browseopts a:hover, .browseopts .optselected {
+    padding-block: 6px;
+  }
+  main > footer {
+    line-height: 2;
+  }
+  main > .homepage > article:has(> h1 > a[href^="/r"]) {
+    li {
+      height: auto;
+      min-height: 96px;
+    }
+    li > span:first-child > a {
+      padding: 0 !important;
+    }
+  }
+  /* search pages: one-line search, tabs and A to Z in one swipeable row, filters two per row */
+  main > form > article:has(#searchtabs) > h1, main > form > article:has(> fieldset.search) > h1 {
+    flex: 0 0 100% !important;
+    margin-bottom: 4px;
+  }
+  main form fieldset.search > input.text {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    font-size: 16px;
+  }
+  main form fieldset.search > input.submit {
+    flex: none !important;
+    margin: 0 !important;
+  }
+  main form > article:has(> fieldset.search) {
+    column-gap: 10px;
+  }
+  #searchtabs#searchtabs, main form:not(.ulistvn) .browseopts:has(> button) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    margin-right: -16px;
+    padding-right: 16px;
+  }
+  #searchtabs#searchtabs > a {
+    flex: none;
+    padding-block: 10px;
+  }
+  main form:not(.ulistvn) .browseopts:has(> button) > button {
+    flex: none;
+    min-width: 38px;
+    height: 38px;
+  }
+  .xsearch > table, .xsearch > .xsearch > table {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    > tbody {
+      display: contents;
+    }
+    > tr, > tbody > tr {
+      display: flex;
+      flex-wrap: wrap;
+      > td {
+        padding: 0 0 6px 6px;
+      }
+      > td:last-child:not(:first-child) {
+        flex: 0 0 calc(100% + 47px);
+        margin-left: -47px;
+        padding-left: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        > button.field {
+          flex: 1 1 calc(50% - 8px);
+          min-width: 0;
+          max-width: calc(50% - 4px);
+          height: 40px;
+          margin: 0;
+        }
+        > button:not(.field) {
+          width: 48px;
+          height: 40px;
+          margin: 0;
+        }
+      }
+    }
+  }
+  /* covers: two per row */
+  .vngrid.vngrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px 12px;
+  }
+  /* novel lists and My list */
+  main :is(.vnbrowse, .ulist):not(form) > table {
+    > thead > tr {
+      flex-wrap: wrap;
+      gap: 2px 16px;
+      padding: 8px 0;
+      > td {
+        flex: none !important;
+        width: auto !important;
+        min-width: 0 !important;
+        padding: 4px 0 !important;
+        &:not(:has(a)) {
+          display: none;
+        }
+      }
+    }
+    tbody tr:not(tr tr), > tr {
+      position: relative;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      padding: 12px 0 12px 36px;
+      > td {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 100%;
+        margin: 0 !important;
+        font-size: 13px;
+        line-height: 20px;
+        display: block !important;
+        white-space: normal;
+      }
+      > td:empty {
+        display: none !important;
+      }
+      > td.tc_ulist {
+        position: absolute;
+        left: 0;
+        top: 12px;
+      }
+      > td.tc_title {
+        order: 0;
+        flex: 0 0 100% !important;
+        font-size: 15px;
+        line-height: 21px;
+      }
+      > td.tc_score {
+        order: 1;
+      }
+      > td.tc_rating {
+        order: 2;
+      }
+      > td.tc_rel {
+        order: 3;
+      }
+      > td.tc_plat {
+        order: 5;
+      }
+      > td.tc_lang {
+        order: 6;
+      }
+      > td.tc_vote {
+        order: 1;
+      }
+      > td.tc_labels {
+        order: 2;
+        flex: 1 1 calc(100% - 90px) !important;
+      }
+      > td.tc_date, > td:is(.tc_added, .tc_started, .tc_finished) {
+        order: 4;
+      }
+    }
+  }
+  main .labelfilters > .linkradio {
+    white-space: normal;
+    line-height: 38px;
+    label {
+      white-space: nowrap;
+    }
+    em {
+      display: inline-block;
+      width: 6px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+  }
+  main .ulist:not(form) > table {
+    tbody tr:not(tr tr), > tr {
+      padding-left: 48px;
+      > td:is(.tc_vote, .tc_labels) button {
+        width: auto;
+        min-height: 32px;
+        margin-left: 0;
+        background: #1e1f25;
+        border-color: #34363f;
+      }
+    }
+  }
+  .ulist td.tc_added:not(thead *):not(:empty)::before {
+    content: "Added ";
+  }
+  .ulist table:has(thead .tc_started) td:not(.tc_date) + td.tc_date:not(:empty)::before {
+    content: "Start ";
+  }
+  .ulist td.tc_date + td.tc_date:not(:empty)::before,
+  .ulist table:not(:has(thead .tc_started)) td.tc_date:not(:empty)::before {
+    content: "Finish ";
+  }
+  .ulist td.tc_date > div {
+    display: inline;
+  }
+  main article > form:has(> fieldset.search) {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    > fieldset.search {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+      margin-right: 0;
+      max-width: none;
+    }
+  }
+  .vnbrowse .tagscore > div {
+    background: #6fae7f;
+    border-radius: 2px;
+    height: 8px;
+  }
+  /* edit history */
+  main .browse.history.history > table {
+    &, > tbody {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+    > thead {
+      display: none;
+    }
+    tr:not(thead *) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 0;
+      height: auto;
+      padding: 10px 0;
+      border-bottom: 1px solid #23252c;
+      > td:nth-child(n) {
+        display: block;
+        flex: none;
+        width: auto !important;
+        min-width: 0;
+        max-width: 100%;
+        height: auto;
+        padding: 0;
+        border: 0;
+        text-align: left;
+        white-space: normal;
+        font-size: 12px;
+        line-height: 20px;
+      }
+      > td:is(.tc1_2, .tc2):nth-child(n) {
+        margin-right: 12px;
+      }
+      > td.tc4:nth-child(n) {
+        flex: 0 0 100%;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+        > small {
+          margin-left: 8px;
+        }
+      }
+    }
+  }
+  .histoptions, .histoptions > tbody, .histoptions tr, .histoptions td {
+    display: block;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+  .histoptions select {
+    width: 100%;
+  }
+  /* forum topics and posts */
+  main .browse.discussions.discussions > table, main .browse.uposts.uposts > table {
+    &, > tbody {
+      display: block;
+      width: 100%;
+    }
+    > thead {
+      display: none;
+    }
+    tr:not(thead *) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid #23252c;
+      > td:nth-child(n) {
+        display: block;
+        width: auto !important;
+        min-width: 0;
+        max-width: 100%;
+        padding: 0;
+        border: 0;
+        text-align: left;
+        white-space: normal;
+        font-size: 12px;
+        line-height: 20px;
+        color: #9a9da8;
+      }
+    }
+  }
+  main .browse.discussions.discussions > table tr:not(thead *) {
+    > td.tc1:nth-child(n) {
+      flex: 0 0 100%;
+      font-size: 15px;
+      line-height: 21px;
+    }
+    > td.tc2::after {
+      content: " replies";
+    }
+    > td.tc3::before {
+      content: "by ";
+    }
+    > td.tc4:nth-child(n) {
+      margin-left: auto;
+    }
+  }
+  main .browse.uposts.uposts > table tr:not(thead *) {
+    > td.tc1:nth-child(n) {
+      margin-right: -12px;
+    }
+    > td.tc4:nth-child(n) {
+      flex: 0 0 100%;
+      font-size: 15px;
+      > a {
+        display: block;
+        white-space: normal;
+        padding: 0;
+      }
+      > small {
+        display: block;
+        font-size: 13px;
+        line-height: 19px;
+        white-space: normal;
+      }
+    }
+  }
+  /* staff credits */
+  main article.staffroles.staffroles > table {
+    > thead {
+      display: none;
+    }
+    tr:not(thead *) {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 12px;
+      min-height: 0;
+      padding: 11px 0 11px 34px;
+      > td:nth-child(n) {
+        display: block;
+        flex: none;
+        width: auto;
+        max-width: 100%;
+        font-size: 13px;
+        line-height: 20px;
+        white-space: normal;
+        &:empty {
+          display: none;
+        }
+      }
+      > td.tc_ulist:nth-child(n) {
+        position: absolute;
+        left: 0;
+        top: 11px;
+      }
+      > td.tc1:nth-child(n) {
+        order: 0;
+        flex: 0 0 100%;
+        font-size: 15px;
+      }
+      > td.tc3 {
+        order: 1;
+      }
+      > td.tc4 {
+        order: 2;
+      }
+      > td.tc2 {
+        order: 3;
+      }
+      > td.tc5:nth-child(n) {
+        order: 4;
+        flex: 0 0 100%;
+      }
+      > td.tc4:not(:empty)::before {
+        content: "as ";
+      }
+    }
+  }
+  /* producer: novels */
+  main ul.prodvns.prodvns > li {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    padding: 11px 0 11px 34px;
+    > span:nth-of-type(2) {
+      position: absolute;
+      left: 0;
+      top: 11px;
+      width: auto;
+    }
+    > a {
+      order: -1;
+      flex: 0 0 100%;
+      min-width: 0;
+      font-size: 15px;
+      white-space: normal;
+    }
+    > span {
+      flex: none;
+      width: auto;
+      min-width: 0;
+      margin: 0;
+      font-size: 13px;
+      text-align: left;
+    }
+  }
+  /* releases: every column back, producer role included */
+  main article:has(> .releases) > table.releases.releases tr:not(.vn, thead *) {
+    > td:is(.tc_prod, .tc_icons, .tc_rlist, .tc5):not(:empty) {
+      display: block;
+    }
+    > td.tc_icons:nth-child(n) {
+      order: 9;
+      flex: 0 0 100%;
+      margin: 0;
+      text-align: left;
+    }
+    > td:nth-child(n) {
+      width: auto;
+    }
+    > td.tc_links {
+      margin-left: auto;
+    }
+  }
+  /* tags and traits */
+  main .taglist.taglist > table {
+    > thead > tr {
+      flex-wrap: wrap;
+      > td {
+        width: auto !important;
+      }
+    }
+    tr:not(thead *) {
+      flex-wrap: wrap;
+      gap: 0 12px;
+      padding: 9px 0;
+      > td.tc3 {
+        order: 0;
+        flex: 1 1 calc(100% - 90px);
+        min-width: 0;
+        font-size: 15px;
+      }
+      > td.tc2 {
+        order: 1;
+        width: auto !important;
+      }
+      > td.tc1 {
+        order: 2;
+        flex: 0 0 100%;
+        width: auto !important;
+        font-size: 12px;
+        text-align: left;
+      }
+    }
+  }
+  /* modify tags: each tag is a small block instead of a sideways table */
+  main:has(#tagmod) form fieldset {
+    overflow: visible;
+  }
+  #tagmod#tagmod {
+    min-width: 0;
+    margin-top: 8px;
+    thead tr {
+      display: block;
+      > td {
+        display: none;
+        border: 0 !important;
+      }
+      > td.toggle {
+        display: block;
+        padding-left: 0;
+      }
+    }
+    tbody tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 6px;
+      padding: 12px 0;
+      border-bottom: 1px solid #23252c;
+      > td {
+        flex: none;
+        padding: 0 !important;
+        border: 0 !important;
+        background: none !important;
+        min-height: 0 !important;
+      }
+      > td:empty {
+        display: none;
+      }
+    }
+    tbody tr.cat {
+      padding: 26px 0 8px;
+      > td:not(:first-child) {
+        display: none;
+      }
+    }
+    td.tc_tagname {
+      flex: 0 0 calc(100% - 134px);
+      font-size: 15px;
+    }
+    td:is(.tc_allvote, .tc_msg) {
+      order: 1;
+      flex: 0 0 124px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    td.tc_msg {
+      height: 20px;
+    }
+    td:is(.tc_myvote, .tc_myover, .tc_myspoil, .tc_mylie, .tc_mynote) {
+      order: 2;
+    }
+    td:is(.tc_allspoil, .tc_alllie, .tc_allwho) {
+      order: 3;
+      color: #9a9da8;
+    }
+    td.tc_allspoil {
+      margin-left: auto;
+    }
+    td.tc_allwho {
+      margin-left: 6px;
+    }
+    td.tc_allspoil:not(:empty)::before {
+      content: "spoiler ";
+    }
+    .buts a {
+      width: 30px;
+      height: 32px;
+    }
+    td.tc_mylie.buts a, td.tc_myspoil.buts a {
+      width: 25px;
+    }
+    td.tc_mynote {
+      min-width: 0 !important;
+      span {
+        padding: 6px 4px;
+      }
+    }
+    tr:not(.cat, tfoot *, thead *) > [colspan="3"] {
+      order: 2;
+      color: #9a9da8;
+    }
+    tfoot tr {
+      position: static;
+      width: auto;
+      max-width: 100%;
+    }
+  }
+  main .browse.charb td.tc2:nth-child(n) {
+    white-space: normal;
+    overflow: visible;
+  }
+  main .browse.charb td.tc2 > * {
+    white-space: normal;
+  }
+  main > article:not(:first-of-type) .chardetails.chardetails {
+    gap: 14px;
+    > .charimg {
+      flex: 0 0 104px !important;
+      width: 104px !important;
+      min-width: 0;
+      & * {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+    }
+    > table {
+      flex: 1 1 0;
+      min-width: 0;
+      td.key {
+        width: 92px !important;
+        min-width: 92px !important;
+        padding-right: 4px;
+        font-size: 12px;
+      }
+      td:not(.key) {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+  main form .chare_names td.tc_name > input {
+    width: 128px !important;
+    min-width: 0;
+  }
+  main form .chare_names td {
+    padding-inline: 0 6px;
+    min-width: 0;
+    width: auto;
+  }
+  main form .chare_names:has(select) > tbody {
+    display: block;
+    width: 100%;
+  }
+  main form .chare_names tbody tr:has(select) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 6px 0;
+    > td {
+      flex: 1 1 calc(50% - 6px);
+      padding: 0 6px 6px 0;
+      > input {
+        width: 100% !important;
+      }
+    }
+    > td:last-child {
+      display: flex;
+      gap: 8px;
+      flex: 0 0 100%;
+    }
+  }
+  main form :is(.savedefault, .exportlist, .managelabels) {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    & * {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+  }
+  main .managelabels.managelabels {
+    fieldset, div {
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: 100%;
+    }
+    ul {
+      padding-left: 18px;
+      margin-left: 0;
+    }
+    table {
+      width: 100%;
+    }
+    td {
+      vertical-align: middle;
+    }
+    td > input[type=text] {
+      width: 158px !important;
+      min-width: 0;
+    }
+    td label {
+      white-space: nowrap;
+    }
+    td:last-child {
+      font-size: 12px;
+    }
+  }
+  main :is(.vnbrowse, .ulist):not(form) > table > thead > tr > td.tc_title {
+    font-size: 12px !important;
+  }
+  main form tr:not(.full tr):has(input[type=file]) {
+    display: flex;
+    flex-wrap: wrap;
+    > td {
+      flex: 1 1 100%;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
+    }
+    input[type=file] {
+      max-width: 100%;
+    }
+  }
+  /* graphs */
+  article.relgraph.relgraph {
+    box-sizing: border-box;
+    width: 100%;
+    > p.center {
+      padding: 20px 16px;
+      > svg {
+        zoom: 1.5;
+      }
+    }
+    > p:not(.center) {
+      overflow-wrap: anywhere;
+      line-height: 2;
+    }
+  }
+  /* forms */
+  main form fieldset.form td:last-child:not(:has(button, input)) {
+    overflow-wrap: anywhere;
+  }
+  main form article.submit:not(:has(> .textpreview)) {
+    padding: 14px;
+    > input[type=submit] {
+      width: 100%;
+      height: 44px;
+      margin: 0;
+    }
+  }
+  .recentvotes.recentvotes td:first-child > a {
+    white-space: normal;
+  }
+}

@@ -1,0 +1,1169 @@
+/* The other tabs of a novel: characters, reviews, covers, quotes, relations. */
+
+/* Reviews */
+/* list of all reviews */
+body:not(:has(> header > nav li)) > main > article:has(> h1:only-child):has(+ nav + .reviewlist) > h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+/* one review: same columns as the comments under it */
+main > article:has(> .fullreview) {
+  padding-bottom: 28px;
+  > h1 {
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+  }
+  > p.itemmsg {
+    font-size: 13px;
+    font-style: normal;
+    padding: 10px 0 0 24px;
+    &, a {
+      color: var(--grayedout);
+    }
+    a:is(:hover, :focus-visible) {
+      color: var(--link);
+    }
+  }
+  > .fullreview {
+    display: block;
+    width: 100%;
+    max-width: 1038px;
+    margin: 24px 0 0;
+    clear: both;
+    > tbody {
+      display: block;
+    }
+    tr:not(.reviewspoil, .reviewnotspoil) {
+      display: grid;
+    }
+    tr {
+      grid-template-columns: 218px minmax(0, 1fr);
+      padding: 0;
+    }
+    td {
+      display: block;
+      width: auto;
+      max-width: none;
+      padding: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+    tr > td:first-child {
+      width: auto;
+      padding-right: 24px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--grayedout);
+    }
+    td > span[style*="float"] {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--sf-dim);
+      > strong {
+        display: inline-block;
+        font-size: 20px;
+        line-height: 1.4;
+        font-weight: 700;
+        color: var(--maintext);
+      }
+    }
+    tr:last-child {
+      margin-top: 8px;
+      > td:last-child {
+        text-align: left !important;
+        padding: 16px 0 0;
+        border-top: 1px solid var(--border);
+      }
+    }
+    tr:nth-last-child(2) > td:last-child {
+      font-size: 16px;
+      line-height: 1.7;
+    }
+  }
+}
+
+#reviewspoil:checked ~ .fullreview tr.reviewspoil,
+#reviewspoil:not(:checked) ~ .fullreview tr.reviewnotspoil {
+  display: grid;
+}
+
+main:has(.fullreview) > nav > h1 {
+  font-size: 22px;
+  color: var(--maintext);
+}
+
+/* yes and no as small buttons; your answer stays lit */
+main :is(.fullreview, .reviews) .votebut {
+  display: inline-block;
+  padding: 2px 12px;
+  margin: 0 2px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sf-dim);
+  text-decoration: none;
+  &:is(:hover, :focus-visible) {
+    border-color: #a8c7fa80;
+    color: var(--maintext);
+  }
+  &.myvote {
+    background: #a8c7fa1f;
+    border-color: #a8c7fa4d;
+    color: var(--link);
+    font-weight: 400;
+  }
+}
+
+main :is(.fullreview .reviewnotspoil label, .reviews .review_spoil > .fake_link) {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--sf-surface);
+  font-size: 14px;
+  line-height: 1.4;
+  &:hover {
+    border-color: #a8c7fa80;
+  }
+}
+
+/* reviews tab on a novel */
+main > article:has(+ .reviews) > .browseopts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  > a {
+    margin: 0;
+  }
+}
+
+main > .reviews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
+  gap: 20px;
+  > article {
+    position: relative;
+    margin: 0;
+    padding: 20px !important;
+    border: 0;
+    border-radius: 12px;
+    background: #17181d;
+    box-shadow: 0 0 0 1px var(--border);
+    &:hover {
+      box-shadow: 0 0 0 1px #a8c7fa66;
+    }
+    > div:first-child {
+      padding: 0;
+      gap: 16px;
+      align-items: baseline;
+      background: none;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--sf-dim);
+      > span:first-child {
+        flex: 1 1 auto;
+        font-weight: 400;
+        > a {
+          font-size: 14px;
+          font-weight: 600;
+          color: var(--maintext);
+          &:hover {
+            color: var(--link);
+          }
+        }
+      }
+      > span:last-child:not(:first-child) {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--maintext);
+        white-space: nowrap;
+      }
+    }
+    > div:nth-child(2) {
+      background: none;
+      color: var(--sf-dim);
+      p {
+        padding: 8px 0 0;
+        text-align: left;
+        font-size: 13px;
+      }
+    }
+    > div:nth-child(3) {
+      flex: 1 1 auto;
+      margin: 0;
+      padding: 14px 0 18px;
+      font-size: 14px;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+      > span:first-child {
+        visibility: visible;
+        margin: 0 0 0 12px;
+        font-size: 12px;
+        &, a {
+          color: var(--grayedout);
+        }
+        a:is(:hover, :focus-visible) {
+          color: var(--link);
+        }
+      }
+    }
+    > div:nth-child(4) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+      margin: 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 26px;
+      color: var(--sf-dim);
+    }
+  }
+}
+
+main > .reviews > article {
+  container-type: inline-size;
+}
+
+@container (min-width: 580px) {
+  main > .reviews > article > div:nth-child(3) > span:first-child {
+    position: absolute;
+    float: none !important;
+    left: 128px;
+    bottom: 20px;
+    margin: 0 !important;
+    line-height: 26px;
+  }
+}
+
+@media (max-width: 800px) {
+  main > article:has(> .fullreview) {
+    padding-top: 20px;
+    > h1 {
+      font-size: 26px;
+    }
+    > .fullreview {
+      tr:is(tr) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      td:first-child:empty {
+        display: none;
+      }
+      tr > td:first-child {
+        padding: 0;
+      }
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  /* phone width: the novel and its vote first, who and when under it */
+  main > article.browse.reviewlist.reviewlist > table {
+    &, > tbody {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+    > thead {
+      display: block;
+    }
+    > thead tr {
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      > td:not(.tc1, .tc8) {
+        display: none;
+      }
+      > td {
+        width: auto !important;
+        padding: 8px 0;
+      }
+    }
+    > tbody > tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      > td:nth-child(n) {
+        display: block;
+        width: auto !important;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        text-align: left;
+        white-space: normal;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      > td.tc5:nth-child(n) {
+        order: -2;
+        flex: 1 1 calc(100% - 70px);
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+      > td.tc3:nth-child(n) {
+        order: -1;
+        flex: 0 0 auto;
+        margin-left: auto;
+        font-size: 14px;
+      }
+      > td.tc7::before {
+        content: "Comments: ";
+      }
+      > td.tc8:empty {
+        display: none;
+      }
+      > td.tc8:nth-child(n) {
+        flex: 0 0 100%;
+        color: var(--grayedout);
+      }
+      > td.tc8:not(:empty)::before {
+        content: "Last: ";
+      }
+    }
+  }
+}
+
+/* relations: graph on a quiet panel, current entry in blue */
+article.relgraph > p.center {
+  margin: 20px 0 0;
+  padding: 28px 24px;
+  background: #17181d;
+  border: 1px solid #2a2c34;
+  border-radius: 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  > svg {
+    zoom: 1.12;
+  }
+}
+
+article.relgraph > p:not(.center) {
+  color: #b9bcc7;
+  line-height: 1.7;
+}
+
+.relgraph svg {
+  .nodebg {
+    fill: #23252c;
+    stroke: #23252c;
+  }
+  .border {
+    stroke: #3a3d48;
+  }
+  .edge path {
+    stroke: #6d7180;
+  }
+  .edge polygon {
+    fill: #6d7180;
+    stroke: #6d7180;
+  }
+  .edge text {
+    fill: #b9bcc7;
+  }
+  #graph_current {
+    .nodebg {
+      fill: #2b3a55;
+      stroke: #a8c7fa;
+    }
+    .border {
+      stroke: #a8c7fa;
+    }
+  }
+  .node a:is(:hover, :focus-visible) {
+    outline: 0;
+    .border {
+      stroke: #a8c7fa;
+    }
+    .nodebg {
+      fill: #2c2f38;
+    }
+  }
+  #graph_current a:hover .nodebg {
+    fill: #2b3a55;
+  }
+}
+
+#vn-graph {
+  margin-top: 12px;
+  > svg {
+    box-sizing: border-box;
+    background: #17181d;
+    border: 1px solid #2a2c34;
+    border-radius: 12px;
+    margin-top: 12px;
+    .edges line {
+      stroke: #5b5f6d;
+      stroke-width: 3;
+    }
+    .main circle {
+      fill: #a8c7fa;
+    }
+  }
+  > div {
+    align-items: center;
+    gap: 16px;
+  }
+  > div > small {
+    font-size: 12px;
+  }
+}
+
+#vn-graph-sel > div {
+  background: #26282f;
+  border: 1px solid #34363f;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+#vn-graph-sel a {
+  font-size: 15px;
+}
+
+/* notifications */
+.browse.notifies.notifies table {
+  width: 100%;
+  border-collapse: collapse;
+  thead td {
+    color: #9a9da8;
+    font-size: 12px;
+    font-weight: 400;
+    border-bottom: 1px solid #2a2c34;
+    padding: 8px 10px;
+    background: none;
+  }
+  tbody td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #23252c;
+    background: none;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  tbody tr:hover td {
+    background: #1a1b20;
+  }
+  .tc3 {
+    color: #9a9da8;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  tbody .tc4 {
+    text-align: right;
+    padding-right: 0;
+  }
+  tbody .tc5 {
+    padding-left: 0;
+  }
+  tfoot td {
+    padding: 16px 10px;
+    border: 0;
+    input[type=submit] {
+      margin: 0 8px;
+    }
+  }
+}
+
+table.notifysettings.notifysettings {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 760px;
+  td {
+    padding: 8px 10px 8px 0;
+    border-bottom: 1px solid #23252c;
+  }
+  td label {
+    white-space: nowrap;
+  }
+  tr.sub td:first-child, tr:not(.hdr) td:first-child {
+    padding-left: 0;
+  }
+  tr.hdr td {
+    padding: 28px 0 8px;
+    border-bottom: 1px solid #2a2c34;
+    strong {
+      font-size: 15px;
+    }
+    small {
+      margin-left: 6px;
+      font-size: 12px;
+      color: #9a9da8;
+    }
+  }
+  tfoot td {
+    border: 0;
+    padding-top: 20px;
+    input[type=submit] {
+      background: #a8c7fa;
+      color: #101114;
+      border-color: #a8c7fa;
+      font-weight: 600;
+      margin-right: 10px;
+    }
+    small {
+      font-size: 12px;
+      color: #9a9da8;
+    }
+  }
+}
+
+/* graph distance slider: visible track again */
+main input[type=range] {
+  appearance: none !important;
+  box-sizing: border-box;
+  width: 100px !important;
+  min-width: 100px;
+  height: 18px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 14px 0 0 !important;
+  border: 0 !important;
+  background: linear-gradient(#4a4d59, #4a4d59) center / 100% 4px no-repeat !important;
+  vertical-align: middle;
+  cursor: pointer;
+  border-radius: 2px;
+  &:focus-visible {
+    outline: 2px solid #a8c7fa;
+    outline-offset: 3px;
+  }
+}
+
+main input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #a8c7fa;
+}
+
+main input[type=range]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #a8c7fa;
+}
+
+main > article:first-child + nav > menu:not(.browsetabs, .tableopts):has(a[href*="/notifies"]) > li > a.highlightselected {
+  color: #a8c7fa;
+  border-bottom-color: #a8c7fa !important;
+}
+
+@media (max-width: 640px) {
+  main > article:has(> .docs) > .itemmsg {
+    float: none;
+    position: static;
+    text-align: left;
+    margin: 0 0 8px;
+  }
+  main > article:is(:has(> .docs, > #widget2 #tagmod), .relgraph) {
+    padding-top: 16px;
+  }
+  .browse.notifies.notifies table {
+    &, tbody, tfoot {
+      display: block;
+    }
+    thead {
+      display: none;
+    }
+    tbody tr {
+      display: grid;
+      grid-template-columns: 26px auto auto 1fr;
+      padding: 12px 0;
+      border-bottom: 1px solid #23252c;
+    }
+    tbody td {
+      padding: 0;
+      border: 0;
+      width: auto;
+      min-width: 0;
+    }
+    .tc1 {
+      grid-row: 1 / 3;
+    }
+    .tc2 {
+      white-space: normal;
+      margin-right: 12px;
+    }
+    .tc3 {
+      margin-right: 12px;
+    }
+    tbody .tc4 {
+      grid-area: 1 / 4;
+      text-align: right;
+      padding-right: 34px;
+    }
+    tbody .tc5 {
+      grid-area: 1 / 4;
+      justify-self: end;
+      width: 34px;
+    }
+    .tc6 {
+      grid-column: 2 / -1;
+      overflow-wrap: anywhere;
+    }
+    tfoot :is(tr, td) {
+      display: block;
+      padding-left: 0;
+    }
+    tfoot td {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    tfoot input[type=submit] {
+      margin: 0;
+    }
+  }
+  table.notifysettings.notifysettings {
+    margin-left: 0;
+    &, tbody, tfoot {
+      display: block;
+    }
+    tr {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 10px 0;
+      border-bottom: 1px solid #23252c;
+    }
+    tr td {
+      padding: 0;
+      border: 0;
+      width: auto;
+    }
+    tr td:first-child {
+      grid-column: 1 / -1;
+      padding: 0 0 6px;
+    }
+    tr.hdr {
+      padding: 24px 0 4px;
+    }
+    tfoot tr {
+      border: 0;
+    }
+  }
+  /* characters tab on phones: portrait and facts on top, traits across the full card */
+  main:has(> article > .vndetails) > article:has(> .chardetails) > p.mainopts {
+    grid-row: auto;
+    justify-self: stretch;
+    display: flex;
+    gap: 8px;
+    order: 0;
+    margin: 0 -16px;
+    padding: 2px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    font-size: 0;
+    > a {
+      flex: none;
+      margin: 0;
+      padding: 7px 13px;
+      font-size: 13px;
+    }
+  }
+  main:has(> article > .vndetails) > article:has(> .chardetails) > h1 {
+    grid-row: auto;
+  }
+  main:has(> article > .vndetails) > article:has(> .chardetails) > .chardetails.chardetails {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 0 14px;
+    align-content: start;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 20px;
+    > .charimg {
+      grid-area: 1 / 1 / span 7 / 2;
+      width: 116px !important;
+      margin: 0 0 12px;
+    }
+    > table, > table > thead, > table > tbody, > table > thead > tr {
+      display: contents;
+    }
+    > table > thead td {
+      display: block;
+      order: -4;
+      grid-column: 2;
+      padding: 0 0 6px !important;
+      line-height: 22px;
+      overflow-wrap: anywhere;
+    }
+    > table > tbody > tr {
+      grid-column: 1 / -1;
+      display: block;
+      padding: 5px 0;
+      border-top: 1px solid #23252c;
+      background: none !important;
+      > td {
+        display: inline;
+        width: auto;
+        padding: 0 !important;
+        overflow-wrap: anywhere;
+      }
+      > td.key {
+        margin-right: 8px;
+        font-size: 13px !important;
+        color: #9a9da8;
+      }
+      > td.key a, > td > a {
+        padding-block: 5px;
+      }
+    }
+    > table > tbody > tr:not([class], [class] ~ tr, :has(.chardesc)) {
+      order: -3;
+      grid-column: 2;
+      padding: 1px 0;
+      border: 0;
+    }
+    table.names {
+      display: inline;
+      &, tbody, tr, td {
+        display: inline;
+        padding: 0;
+      }
+      td + td::before {
+        content: " ";
+      }
+      tr + tr::before {
+        content: ", ";
+      }
+    }
+    > table > tbody > tr:has(.chardesc) {
+      order: -2;
+      margin-top: 8px;
+      padding: 10px 0 2px;
+      > td {
+        display: block !important;
+      }
+      .chardesc h2 {
+        margin: 0 0 2px;
+      }
+      .chardesc p {
+        max-height: 11em;
+        padding: 0 4px 16px 0;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+    }
+  }
+  main:has(> article > .vndetails) > article:has(> .chardetails) {
+    grid-template-columns: none;
+    grid-template-rows: auto auto auto;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    gap: 14px 12px;
+    margin-inline: -16px !important;
+    padding-inline: 16px !important;
+    max-width: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 16px;
+    > p.mainopts {
+      grid-area: 1 / 1;
+      position: sticky;
+      left: 0;
+      justify-self: start;
+      width: calc(100cqw - 0px);
+      max-width: 360px;
+      margin: 0;
+      padding: 2px 0;
+    }
+    > h1 {
+      grid-area: 2 / 1;
+      position: sticky;
+      left: 0;
+      justify-self: start;
+      width: 0;
+      white-space: nowrap;
+    }
+    > .chardetails.chardetails {
+      grid-row: 3;
+      grid-column: auto;
+      width: 326px;
+      scroll-snap-align: start;
+    }
+    > .chardetails:nth-child(1 of .chardetails):nth-last-child(1 of .chardetails) {
+      width: 360px;
+    }
+  }
+  article:has(> .vncovers) > .mainopts {
+    float: none;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    margin: 0 -16px 0 0 !important;
+    padding-right: 16px;
+    > a {
+      flex: none;
+      white-space: nowrap;
+      margin-left: 0 !important;
+    }
+  }
+  article:has(> .vncovers) > h1 {
+    margin-top: 18px !important;
+  }
+  article:has(> .vncovers) > p:not(.mainopts) {
+    font-size: 13px;
+    line-height: 19px;
+  }
+}
+
+/* reviews tab: score tile first, even card heights, tidy footer */
+main > .reviews.reviews > article {
+  > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 19px;
+    > span:first-child {
+      flex: 1 1 0;
+      min-width: 0;
+      color: var(--sf-dim);
+      > a {
+        font-size: 15px;
+      }
+    }
+    > a {
+      flex: none;
+      font-size: 12px;
+      color: var(--grayedout);
+      &:hover {
+        color: var(--link);
+      }
+    }
+    > span:last-child:not(:first-child) {
+      order: -1;
+      flex: none;
+      box-sizing: border-box;
+      min-width: 68px;
+      margin: 0;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #a8c7fa1a;
+      color: #c9dcfc;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 20px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+  > div:nth-child(3) {
+    font-size: 14px;
+    line-height: 22px;
+    > span:first-child {
+      font-size: 0;
+      line-height: 0;
+      > a {
+        display: inline-block;
+        font-size: 12px;
+        line-height: 26px;
+      }
+    }
+    > a:last-child[href$="#review"] {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+  }
+  .spoiler:not(:hover, :focus), .spoiler:not(:hover, :focus) a {
+    color: #2c2f3a !important;
+    background-color: #2c2f3a;
+    border-radius: 3px;
+  }
+  > div:last-child {
+    margin-top: auto;
+  }
+  .votebut {
+    padding: 3px 14px;
+  }
+}
+
+/* open the tab strip at the tab you are on, where the browser can */
+main > nav li.tabselected {
+  scroll-initial-target: nearest;
+  scroll-margin-inline: 64px;
+}
+
+@media (min-width: 641px) {
+  main > .reviews.reviews > article > div:nth-child(3):not(:has(> a:last-child[href$="#review"])) {
+    max-height: 246px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding: 14px 8px 0 0;
+    &::after {
+      content: "";
+      position: sticky;
+      bottom: 0;
+      display: block;
+      height: 26px;
+      background: linear-gradient(transparent, #17181d);
+      pointer-events: none;
+    }
+  }
+  main > .reviews.reviews > article > div:nth-child(3):has(> .review_spoil > input:not(:checked)) {
+    display: grid;
+    place-items: center;
+    align-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  main > article:has(+ .reviews) > .browseopts {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-right: -16px;
+    padding-right: 16px;
+    > a {
+      flex: none;
+      display: flex;
+      align-items: center;
+      padding-inline: 11px;
+    }
+  }
+  main > .reviews.reviews {
+    gap: 14px;
+  }
+  main > .reviews.reviews > article {
+    padding: 16px 16px 14px !important;
+    > div:first-child > span:first-child > a::after {
+      content: "";
+      display: block;
+    }
+    > div:nth-child(3) {
+      padding: 12px 0 14px;
+      font-size: 15px;
+      line-height: 23px;
+      > span:first-child {
+        position: absolute;
+        float: none !important;
+        bottom: 47px;
+        left: 122px;
+        margin: 0 !important;
+      }
+    }
+    > div:last-child {
+      display: block;
+      padding-top: 10px;
+      > a {
+        display: block;
+        width: max-content;
+        line-height: 26px;
+      }
+      > span {
+        display: block;
+        float: none;
+        margin: 8px 0 0;
+        > span {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          height: 30px;
+          white-space: nowrap;
+          > .votebut:first-of-type {
+            margin-left: auto;
+          }
+        }
+        > small {
+          position: absolute;
+          right: 16px;
+          bottom: 52px;
+          line-height: 26px;
+        }
+      }
+    }
+    .votebut {
+      padding: 4px 16px;
+    }
+  }
+}
+
+/* quotes tab: a compact script, vote then speaker then line */
+main:has(> nav li.tabselected > a[name="quotes"]) > article:has(> h1 ~ table) {
+  > .mainopts > small {
+    display: none;
+  }
+  > p:last-child:not(.mainopts) {
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  > table {
+    display: block;
+    width: 100%;
+  }
+  > table > tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 540px), 1fr));
+    column-gap: 36px;
+    width: 100%;
+    margin-top: 4px;
+  }
+  tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: start;
+    background: none;
+    border-bottom: 1px solid var(--border);
+    &:has(.quote-score) {
+      grid-template-columns: 84px minmax(0, 1fr);
+    }
+    &:hover {
+      background: #17181d;
+    }
+  }
+  td {
+    box-sizing: border-box;
+    padding: 6px 0;
+    background: none;
+    line-height: 20px;
+  }
+  td:first-child {
+    width: auto;
+    text-align: left;
+    > span {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 20px;
+      color: var(--maintext);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+  .quote-score {
+    display: flex;
+    align-items: center;
+    font-size: 0 !important;
+    > :is(span, small) {
+      min-width: 24px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 20px;
+    }
+    > small {
+      color: #e5736b;
+    }
+    > a {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 28px;
+      margin: -4px 0;
+      border-radius: 6px;
+      > svg {
+        width: 15px;
+        height: 15px;
+      }
+      &:hover {
+        background: #2a2c34;
+      }
+      &.active {
+        color: var(--link);
+      }
+    }
+    > a:first-child {
+      position: absolute;
+      right: 0;
+      top: 6px;
+      &.invisible {
+        display: none;
+      }
+    }
+  }
+  tr:has(.quote-score > a:first-child:not(.invisible)) td:last-child {
+    padding-right: 30px;
+  }
+  td:last-child {
+    font-size: 14px;
+    color: var(--maintext);
+    overflow-wrap: anywhere;
+    > small {
+      display: none;
+    }
+    > a {
+      font-weight: 600;
+    }
+  }
+}
+
+@media (min-width: 641px) {
+  main:has(> nav li.tabselected > a[name="quotes"]) > article:has(> h1 ~ table) td:last-child {
+    padding-left: 148px;
+    &:has(> a) {
+      display: grid;
+      grid-template-columns: 136px minmax(0, 1fr);
+      column-gap: 12px;
+      padding-left: 0;
+    }
+    > a {
+      font-size: 13px;
+      font-weight: 400;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  main:has(> nav li.tabselected > a[name="quotes"]) > article:has(> h1 ~ table) {
+    > .mainopts {
+      float: none;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 -16px 0 0 !important;
+      padding-right: 16px;
+      > a {
+        flex: none;
+        white-space: nowrap;
+        margin-left: 0 !important;
+      }
+    }
+    > .mainopts + h1 {
+      margin-top: 14px !important;
+    }
+    tr:has(.quote-score) {
+      grid-template-columns: 86px minmax(0, 1fr);
+    }
+    .quote-score {
+      margin-left: -6px;
+      > a {
+        width: 32px;
+        height: 30px;
+        margin: -5px 0;
+      }
+    }
+    .quote-score > a:first-child {
+      top: 5px;
+    }
+    tr {
+      grid-template-columns: 34px minmax(0, 1fr);
+    }
+    td {
+      padding: 5px 0;
+    }
+    td:last-child > a {
+      margin-right: 8px;
+    }
+  }
+}

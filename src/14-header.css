@@ -1,0 +1,817 @@
+/* Top bars and menus. */
+
+@media (min-width: 801px) {
+  /* Top bars, built from the menu VNDB shows as a left sidebar */
+  /* desktop top bar: one row, main sections first, the rest under More */
+  body {
+    padding: 0 max(28px, calc((100% - 1320px) / 2)) 40px;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-rows: 60px 0 auto auto auto;
+  }
+  body::before {
+    content: "";
+    grid-area: 1 / 1 / 2 / -1;
+    background: #0c0d10;
+    box-shadow: 0 0 0 100vmax #0c0d10;
+    clip-path: inset(0 -100vmax);
+    z-index: -1;
+  }
+  body::after {
+    content: "";
+    clip-path: inset(0 -100vmax);
+    z-index: -1;
+    background: none;
+    box-shadow: none;
+    grid-area: 1 / 1 / 2 / -1;
+    border-image: linear-gradient(#0c0d10 calc(100% - 1px), #2a2c34 0) fill 0 / 0 / 0 100vmax;
+  }
+  body > header, body > nav {
+    display: contents;
+  }
+  body > header h1 {
+    grid-area: 1 / 1;
+    padding: 0;
+    font: inherit;
+    margin-right: 14px;
+    a {
+      display: block;
+      padding: 12px 0;
+    }
+  }
+  body > header h1 a {
+    font-size: 0;
+    color: #fff;
+  }
+  body > header h1 a::before {
+    content: "VNDB";
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: .02em;
+  }
+  body > header > nav > label {
+    display: none;
+  }
+  #support {
+    align-self: center;
+    padding: 0;
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--grayedout);
+    grid-area: 5 / 1 / 6 / -1;
+    justify-self: center;
+    margin: 20px 0 0;
+  }
+  #support strong {
+    font-weight: 400;
+  }
+  #support p {
+    gap: 12px;
+  }
+  #support a {
+    color: var(--sf-dim);
+  }
+  body > nav > article {
+    border: 0;
+    margin: 0;
+    background: none;
+    position: relative;
+  }
+  body > nav a, body > nav .logout {
+    color: var(--sf-dim);
+    border: 0;
+  }
+  body > nav a:hover, body > nav .logout:hover {
+    color: #fff;
+    border: 0;
+  }
+  /* menu links and search */
+  body > nav > article:nth-of-type(1) {
+    align-items: center;
+    grid-area: 1 / 2 / 2 / 3;
+    z-index: 210;
+    display: grid;
+    grid-template-columns: repeat(12, auto) auto minmax(0, 1fr) minmax(130px, 236px);
+    grid-template-rows: 60px repeat(14, auto);
+    gap: 0;
+    align-items: stretch;
+    height: 60px;
+    min-height: 0;
+    padding: 0;
+    font-size: 0;
+  }
+  body > nav > article:nth-of-type(1) h2 {
+    display: none;
+  }
+  body > nav > article:nth-of-type(1) > div {
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 13px;
+    padding: 0;
+    color: var(--grayedout);
+    display: contents;
+    font-size: 0;
+  }
+  body > nav > article:nth-of-type(1) br, body > nav > article:nth-of-type(1) small {
+    display: none;
+  }
+  body > nav > article:nth-of-type(1) fieldset {
+    padding: 0;
+  }
+  #sq {
+    border: 1px solid var(--secborder);
+    width: 100%;
+    height: 36px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    padding: 0 14px;
+    background: #1e1f25;
+    border-color: #34363f;
+    font-size: 14px;
+  }
+  /* account and statistics open on hover or keyboard focus */
+  body > nav > article:nth-of-type(n+2) {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+  }
+  body > nav > article:nth-of-type(2) {
+    grid-area: 1 / 4;
+  }
+  body > nav > article:nth-of-type(3) {
+    grid-area: 1 / 3;
+    > h2 {
+      font-size: 0 !important;
+      gap: 5px !important;
+      &::before {
+        content: "Stats";
+        font-size: 13px;
+      }
+      &::after {
+        font-size: 13px;
+      }
+    }
+  }
+  body > nav > article:nth-of-type(n+2) > h2 {
+    border: 0;
+    background: none;
+    padding: 6px 12px;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: default;
+    flex-wrap: nowrap;
+  }
+  body > nav > article:nth-of-type(n+2) > h2::after {
+    content: "▾";
+    color: var(--grayedout);
+  }
+  body > nav > article:nth-of-type(n+2):hover > h2 {
+    background: var(--sf-hover);
+  }
+  body > nav > article:nth-of-type(n+2) > div {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 220px;
+    padding: 12px 16px;
+    border: 1px solid var(--secborder);
+    box-shadow: 0 12px 32px #000a;
+    line-height: 1.9;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 220;
+    background: #17181d;
+    border-color: #34363f;
+    border-radius: 10px;
+  }
+  body > nav > article:nth-of-type(n+2):hover > div,
+  body > nav > article:nth-of-type(n+2):focus-within > div {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  body > header > nav {
+    grid-area: 3 / 1 / 4 / -1;
+    justify-content: flex-start !important;
+    margin-top: 16px;
+  }
+  main {
+    grid-area: 4 / 1 / 5 / -1;
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 800px) {
+  /* narrow windows: slim top bar, menu as a full-width panel */
+  body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 52px auto auto auto;
+    padding: 0 16px 32px;
+  }
+  body::before {
+    content: "";
+    grid-area: 1 / 1 / 2 / -1;
+    margin: 0 -16px;
+    background: #0c0d10;
+    border-bottom: 1px solid #2a2c34;
+    z-index: 0;
+  }
+  body > header, body > header > nav {
+    display: contents;
+  }
+  body > header > h1 {
+    grid-area: 1 / 1;
+    align-self: center;
+    padding: 0;
+    font: inherit;
+    justify-content: flex-start;
+    a {
+      display: block;
+      padding: 8px 0;
+      font-size: 0;
+      color: #fff;
+      &::before {
+        content: "VNDB";
+        font-size: 20px;
+        line-height: 24px;
+        font-weight: 800;
+        letter-spacing: .02em;
+      }
+    }
+  }
+  body > header > nav > label {
+    grid-area: 1 / 2;
+    align-self: center;
+    box-sizing: border-box;
+    height: 36px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid #34363f;
+    border-radius: 8px;
+    background: #1e1f25;
+    color: #e3e3e8;
+    font-size: 14px;
+    line-height: 34px;
+    user-select: none;
+    &:hover {
+      border-color: #a8c7fa80;
+    }
+  }
+  /* phone menu: grouped sections */
+  #mainmenu:checked ~ header > nav > label {
+    background: #a8c7fa1f;
+    border-color: #a8c7fa66;
+    color: #a8c7fa;
+    font-size: 0;
+    &::after {
+      content: "Close";
+      font-size: 14px;
+    }
+  }
+  body > header > nav > menu {
+    grid-area: 3 / 1 / 4 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin: 8px 0 20px;
+    border-bottom: 1px solid #2a2c34;
+  }
+  body > main, #mainmenu:not(:checked) ~ main {
+    grid-area: 4 / 1 / 5 / -1 !important;
+  }
+  body:not(:has(> header > nav > menu > li)) > main {
+    padding-top: 20px;
+  }
+  #mainmenu:checked ~ nav {
+    grid-area: 2 / 1 / 3 / -1;
+    display: flex;
+    flex-direction: column;
+    margin: 0 -16px;
+    padding: 16px;
+    background: #17181d;
+    border-bottom: 1px solid #2a2c34;
+  }
+  body > nav {
+    > article {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    > article + article {
+      margin-top: 12px;
+      padding-top: 16px;
+      border-top: 1px solid #2a2c34;
+    }
+    > article > h2 {
+      margin: 0 0 4px;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #9a9da8;
+      a {
+        color: #e3e3e8;
+      }
+    }
+    > article:nth-of-type(1) {
+      display: flex;
+      flex-direction: column;
+      > h2 {
+        display: none;
+      }
+      > form {
+        order: -1;
+        margin: 0 0 8px;
+      }
+      fieldset {
+        padding: 0;
+      }
+      input.text {
+        box-sizing: border-box;
+        width: 100%;
+        height: 42px;
+        margin: 0;
+        padding: 0 14px;
+        font-size: 16px;
+      }
+    }
+    > article:not(:has(dl)) > div {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 0;
+      font-size: 0;
+      br, small {
+        display: none;
+      }
+      form {
+        flex: 0 0 50%;
+      }
+      a, .logout {
+        box-sizing: border-box;
+        flex: 0 0 50%;
+        margin: 0;
+        padding: 10px 8px 10px 0;
+        border: 0;
+        background: none;
+        font-size: 15px;
+        line-height: 20px;
+        text-align: left;
+        color: #e3e3e8;
+        &:is(:hover, :focus-visible) {
+          color: #a8c7fa;
+        }
+      }
+    }
+    > article:has(dl) > div {
+      padding: 0;
+    }
+    .clearfloat {
+      display: none;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto;
+      gap: 6px 14px;
+      margin: 6px 0 0;
+      font-size: 13px;
+      dt, dd {
+        float: none;
+        width: auto;
+        margin: 0;
+        font-style: normal;
+      }
+      dt {
+        color: #9a9da8;
+        small {
+          display: none;
+        }
+      }
+      dd {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      dd:nth-of-type(odd) {
+        margin-right: 10px;
+      }
+    }
+    #support {
+      order: 9;
+      display: flex;
+      gap: 14px;
+      margin: 16px 0 0;
+      padding: 16px 0 0;
+      border-top: 1px solid #2a2c34;
+      font-size: 13px;
+      text-align: left;
+      strong {
+        font-weight: 400;
+        color: #9a9da8;
+      }
+      p {
+        display: flex;
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  }
+}
+
+@media (min-width: 801px) {
+  body > nav > article:nth-of-type(1) > div > a {
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 14px;
+    white-space: nowrap;
+    color: #c4c7d0;
+    &:is(:hover, :focus-visible) {
+      color: #fff;
+      box-shadow: inset 0 -2px #a8c7fa;
+    }
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/v"]) {
+    order: 1;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/r"]) {
+    order: 2;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/c"]) {
+    order: 3;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/p"]) {
+    order: 4;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/s"]) {
+    order: 5;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/g"]) {
+    order: 6;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/i"]) {
+    order: 7;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/t"]) {
+    order: 8;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/v/rand"]) {
+    order: 31;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/hist"]) {
+    order: 32;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/u/all"]) {
+    order: 33;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/d6"]) {
+    order: 34;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/"]) {
+    order: 35;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="https://api.vndb.org/kana"]) {
+    order: 36;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/d14"]) {
+    order: 37;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="https://query.vndb.org/about"]) {
+    order: 38;
+  }
+  body > nav > article:nth-of-type(1) > h2 {
+    grid-area: 1 / 13;
+    display: flex;
+    align-items: center;
+    align-self: center;
+    height: 60px;
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    background: none;
+    font-size: 0;
+    white-space: nowrap;
+    color: #c4c7d0;
+    cursor: default;
+    &::after {
+      content: "More ▾";
+      font-size: 14px;
+      font-weight: 400;
+      font-family: inherit;
+    }
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="https://query.vndb.org/about"]):is([href="https://query.vndb.org/about"]) {
+    border-radius: 0 0 10px 10px;
+    border-bottom: 1px solid #34363f;
+    box-shadow: 0 18px 28px #0009;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/v/rand"], [href="/hist"], [href="/u/all"], [href="/d6"], [href="/"], [href="https://api.vndb.org/kana"], [href="/d14"], [href="https://query.vndb.org/about"]) {
+    grid-column: 13 / span 2;
+    grid-row: auto;
+    z-index: 2;
+    justify-self: start;
+    box-sizing: border-box;
+    width: 232px;
+    height: auto;
+    padding: 9px 18px;
+    line-height: 20px;
+    color: #b9bcc7;
+    font-weight: 400;
+    background: #17181d;
+    border: 0 solid #34363f;
+    border-width: 0 1px;
+    opacity: 0;
+    pointer-events: none;
+    &:is(:hover, :focus-visible) {
+      color: #fff;
+      background: #262830;
+      box-shadow: none;
+    }
+  }
+  body > nav > article:nth-of-type(1):is(:has(> h2:hover), :has(> div > a:is([href="/v/rand"], [href="/hist"], [href="/u/all"], [href="/d6"], [href="/"], [href="https://api.vndb.org/kana"], [href="/d14"], [href="https://query.vndb.org/about"]):is(:hover, :focus-visible))) {
+    > div > a:is([href="/v/rand"], [href="/hist"], [href="/u/all"], [href="/d6"], [href="/"], [href="https://api.vndb.org/kana"], [href="/d14"], [href="https://query.vndb.org/about"]) {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    > h2 {
+      color: #fff;
+      background: #1e1f25;
+    }
+  }
+  body > nav > article:nth-of-type(1) > form {
+    grid-area: 1 / 15;
+    align-self: center;
+    margin: 0 6px 0 14px;
+    min-width: 0;
+  }
+  body > footer {
+    grid-row: 6;
+  }
+}
+
+@media (min-width: 1200px) {
+  #support {
+    grid-area: 3 / 3 / 4 / -1;
+    z-index: 2;
+    justify-self: end;
+    align-self: start;
+    margin: 25px 0 0;
+  }
+}
+
+@media (min-width: 801px) {
+  @media (max-width: 1290px) {
+    body > nav > article:nth-of-type(1) > div > a:is([href="/v/rand"], [href="/hist"], [href="/u/all"], [href="/d6"], [href="/"], [href="https://api.vndb.org/kana"], [href="/d14"], [href="https://query.vndb.org/about"], [href="/i"], [href="/t"]) {
+      grid-column: 13 / span 2;
+      grid-row: auto;
+      z-index: 2;
+      justify-self: start;
+      box-sizing: border-box;
+      width: 232px;
+      height: auto;
+      padding: 9px 18px;
+      line-height: 20px;
+      color: #b9bcc7;
+      font-weight: 400;
+      background: #17181d;
+      border: 0 solid #34363f;
+      border-width: 0 1px;
+      opacity: 0;
+      pointer-events: none;
+      &:is(:hover, :focus-visible) {
+        color: #fff;
+        background: #262830;
+        box-shadow: none;
+      }
+    }
+    body > nav > article:nth-of-type(1):is(:has(> h2:hover), :has(> div > a:is([href="/v/rand"], [href="/hist"], [href="/u/all"], [href="/d6"], [href="/"], [href="https://api.vndb.org/kana"], [href="/d14"], [href="https://query.vndb.org/about"], [href="/i"], [href="/t"]):is(:hover, :focus-visible))) {
+      > div > a:is([href="/v/rand"], [href="/hist"], [href="/u/all"], [href="/d6"], [href="/"], [href="https://api.vndb.org/kana"], [href="/d14"], [href="https://query.vndb.org/about"], [href="/i"], [href="/t"]) {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      > h2 {
+        color: #fff;
+        background: #1e1f25;
+      }
+    }
+    body > nav > article:nth-of-type(1) > div > a:is([href="/i"]) {
+      order: 21;
+    }
+    body > nav > article:nth-of-type(1) > div > a:is([href="/t"]) {
+      order: 22;
+    }
+  }
+  @media (max-width: 1120px) {
+    body > nav > article:nth-of-type(1) > div > a:is([href="/v/rand"], [href="/hist"], [href="/u/all"], [href="/d6"], [href="/"], [href="https://api.vndb.org/kana"], [href="/d14"], [href="https://query.vndb.org/about"], [href="/i"], [href="/t"], [href="/p"], [href="/s"], [href="/g"]) {
+      grid-column: 13 / span 2;
+      grid-row: auto;
+      z-index: 2;
+      justify-self: start;
+      box-sizing: border-box;
+      width: 232px;
+      height: auto;
+      padding: 9px 18px;
+      line-height: 20px;
+      color: #b9bcc7;
+      font-weight: 400;
+      background: #17181d;
+      border: 0 solid #34363f;
+      border-width: 0 1px;
+      opacity: 0;
+      pointer-events: none;
+      &:is(:hover, :focus-visible) {
+        color: #fff;
+        background: #262830;
+        box-shadow: none;
+      }
+    }
+    body > nav > article:nth-of-type(1):is(:has(> h2:hover), :has(> div > a:is([href="/v/rand"], [href="/hist"], [href="/u/all"], [href="/d6"], [href="/"], [href="https://api.vndb.org/kana"], [href="/d14"], [href="https://query.vndb.org/about"], [href="/i"], [href="/t"], [href="/p"], [href="/s"], [href="/g"]):is(:hover, :focus-visible))) {
+      > div > a:is([href="/v/rand"], [href="/hist"], [href="/u/all"], [href="/d6"], [href="/"], [href="https://api.vndb.org/kana"], [href="/d14"], [href="https://query.vndb.org/about"], [href="/i"], [href="/t"], [href="/p"], [href="/s"], [href="/g"]) {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      > h2 {
+        color: #fff;
+        background: #1e1f25;
+      }
+    }
+    body > nav > article:nth-of-type(1) > div > a:is([href="/p"]) {
+      order: 18;
+    }
+    body > nav > article:nth-of-type(1) > div > a:is([href="/s"]) {
+      order: 19;
+    }
+    body > nav > article:nth-of-type(1) > div > a:is([href="/g"]) {
+      order: 20;
+    }
+  }
+  @media (max-width: 880px) {
+    body > nav > article:nth-of-type(1) > div > a:is([href="/v/rand"], [href="/hist"], [href="/u/all"], [href="/d6"], [href="/"], [href="https://api.vndb.org/kana"], [href="/d14"], [href="https://query.vndb.org/about"], [href="/i"], [href="/t"], [href="/p"], [href="/s"], [href="/g"], [href="/c"]) {
+      grid-column: 13 / span 2;
+      grid-row: auto;
+      z-index: 2;
+      justify-self: start;
+      box-sizing: border-box;
+      width: 232px;
+      height: auto;
+      padding: 9px 18px;
+      line-height: 20px;
+      color: #b9bcc7;
+      font-weight: 400;
+      background: #17181d;
+      border: 0 solid #34363f;
+      border-width: 0 1px;
+      opacity: 0;
+      pointer-events: none;
+      &:is(:hover, :focus-visible) {
+        color: #fff;
+        background: #262830;
+        box-shadow: none;
+      }
+    }
+    body > nav > article:nth-of-type(1):is(:has(> h2:hover), :has(> div > a:is([href="/v/rand"], [href="/hist"], [href="/u/all"], [href="/d6"], [href="/"], [href="https://api.vndb.org/kana"], [href="/d14"], [href="https://query.vndb.org/about"], [href="/i"], [href="/t"], [href="/p"], [href="/s"], [href="/g"], [href="/c"]):is(:hover, :focus-visible))) {
+      > div > a:is([href="/v/rand"], [href="/hist"], [href="/u/all"], [href="/d6"], [href="/"], [href="https://api.vndb.org/kana"], [href="/d14"], [href="https://query.vndb.org/about"], [href="/i"], [href="/t"], [href="/p"], [href="/s"], [href="/g"], [href="/c"]) {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      > h2 {
+        color: #fff;
+        background: #1e1f25;
+      }
+    }
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/d6"], [href="https://api.vndb.org/kana"]):is([href="/d6"], [href="https://api.vndb.org/kana"]) {
+    border-top: 1px solid #2a2c34;
+  }
+}
+
+/* on the search pages the section you are in is marked */
+body:has(#searchtabs > a.sel:is([href="/v"])) > nav > article > div > a:is([href="/v"]),
+body:has(#searchtabs > a.sel:is([href="/r"])) > nav > article > div > a:is([href="/r"]),
+body:has(#searchtabs > a.sel:is([href="/p"])) > nav > article > div > a:is([href="/p"]),
+body:has(#searchtabs > a.sel:is([href="/s"])) > nav > article > div > a:is([href="/s"]),
+body:has(#searchtabs > a.sel:is([href="/c"])) > nav > article > div > a:is([href="/c"]),
+body:has(#searchtabs > a.sel:is([href="/g"])) > nav > article > div > a:is([href="/g"]),
+body:has(#searchtabs > a.sel:is([href="/i"])) > nav > article > div > a:is([href="/i"]) {
+  color: #a8c7fa !important;
+  box-shadow: inset 0 -2px #a8c7fa;
+}
+
+@media (max-width: 800px) {
+  body > nav > article:nth-of-type(1) {
+    > form {
+      order: -2;
+      margin: 0 0 18px;
+    }
+    > h2 {
+      order: -1;
+      display: block;
+      margin: 0 0 10px;
+      font-size: 0;
+      &::after {
+        content: "Browse";
+        font-size: 13px;
+      }
+    }
+  }
+  body > nav > article:nth-of-type(1) > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 8px;
+    font-size: 0;
+    &::before, &::after {
+      grid-column: 1 / -1;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 20px;
+      color: #9a9da8;
+      margin-top: 16px;
+      padding: 16px 0 4px;
+      border-top: 1px solid #2a2c34;
+    }
+    &::before {
+      content: "Community";
+      order: 20;
+    }
+    &::after {
+      content: "Help and data";
+      order: 30;
+    }
+    > a {
+      order: 40;
+      min-height: 42px;
+      padding: 11px 8px 11px 0;
+      box-shadow: none !important;
+    }
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/v"], [href="/r"], [href="/c"], [href="/p"], [href="/s"], [href="/g"], [href="/i"], [href="/v/rand"]) {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    margin-bottom: 8px;
+    padding: 8px 14px;
+    border: 1px solid #2a2c34;
+    border-radius: 10px;
+    background: #1e1f25;
+    font-weight: 500;
+    font-size: 14.5px;
+    &:is(:hover, :focus-visible) {
+      border-color: #a8c7fa80;
+    }
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/v"]) {
+    order: 1;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/r"]) {
+    order: 2;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/c"]) {
+    order: 3;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/p"]) {
+    order: 4;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/s"]) {
+    order: 5;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/g"]) {
+    order: 6;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/i"]) {
+    order: 7;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/v/rand"]) {
+    order: 8;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/t"]) {
+    order: 21;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/hist"]) {
+    order: 22;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/u/all"]) {
+    order: 23;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/"]) {
+    order: 31;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/d6"]) {
+    order: 32;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="https://api.vndb.org/kana"]) {
+    order: 33;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="/d14"]) {
+    order: 34;
+  }
+  body > nav > article:nth-of-type(1) > div > a:is([href="https://query.vndb.org/about"]) {
+    order: 35;
+  }
+  body > nav > article + article {
+    margin-top: 16px !important;
+  }
+}

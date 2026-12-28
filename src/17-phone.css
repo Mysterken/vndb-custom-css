@@ -1,0 +1,60 @@
+/* Upright phones.
+   VNDB sends no viewport tag and custom CSS cannot add one, so phones lay pages out 980px wide.
+   zoom enlarges that to a 392px wide page. Viewport units ignore zoom, hence --vw, and boxes that
+   a script places in real pixels are shrunk back, with their contents enlarged again. */
+
+@media (max-device-width: 600px) and (aspect-ratio <= 3/2) and (min-width: 700px) {
+  /* real phones: VNDB lays the page out 980px wide there, so enlarge it to a 392px wide page */
+  html {
+    zoom: 2.5;
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: none;
+    text-size-adjust: 100%;
+  }
+  /* VNDB's own narrow-window rules, which phones never reach */
+  #mainmenu:not(:checked) ~ nav {
+    display: none;
+  }
+  body > header > nav > label {
+    visibility: visible;
+  }
+  #bgright {
+    display: none;
+  }
+  .threelayout {
+    flex-wrap: wrap;
+  }
+  .threelayout article {
+    min-width: 90%;
+  }
+  /* placed by script in real pixels: keep these at normal scale, enlarge what is inside */
+  #ds {
+    zoom: .4;
+    left: 24px !important;
+    width: 932px !important;
+    border-radius: 24px;
+    border-width: 2px !important;
+    > div {
+      zoom: 2.5;
+    }
+    > div:last-child {
+      max-height: 340px !important;
+    }
+  }
+  .ivview {
+    zoom: .4;
+    height: auto !important;
+    > div:last-child {
+      zoom: 2.5;
+      padding-top: 6px;
+    }
+  }
+  #vn-graph > svg {
+    zoom: .4;
+    border-radius: 28px;
+    border-width: 2px;
+  }
+  #tagmod#tagmod tfoot tr {
+    max-width: 368px;
+  }
+}

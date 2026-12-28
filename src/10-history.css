@@ -1,0 +1,444 @@
+/* Recent changes and revision comparison. */
+
+/* Recent changes */
+/* new editors keep VNDB's green name */
+main > article.browse.history tbody td.newuser > a {
+  color: var(--statok);
+  &:hover {
+    color: var(--link);
+  }
+}
+
+/* filters in a side panel, changes beside it */
+main:has(> article > form[action="/hist"]) {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: 40px;
+  align-items: start;
+  > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+  > footer {
+    grid-column: 1 / -1;
+  }
+  > article:has(> form) {
+    grid-column: 1;
+    grid-row: 1 / 5;
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    margin: 0 -1px;
+    padding: 0 1px 1px;
+    border: 0;
+    > h1 {
+      margin: 0 0 16px;
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+  }
+  > nav {
+    margin-top: 0;
+  }
+  > article.history {
+    margin-top: 0;
+    border-top: 0;
+  }
+  .histoptions {
+    padding: 14px;
+    border-radius: 12px;
+    background: #17181d;
+    box-shadow: 0 0 0 1px var(--border);
+    > tbody, > tbody > tr {
+      display: block;
+    }
+    > tbody > tr > td:not(.hidden) {
+      display: block;
+      + td:not(.hidden) {
+        margin-top: 12px;
+      }
+    }
+    select {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      height: 178px;
+      padding: 4px;
+      box-sizing: border-box;
+      border: 0;
+      background: var(--sf-surface);
+      option {
+        padding: 3px 8px 3px 28px;
+        line-height: 20px;
+        font-size: 13px;
+        &:checked::before {
+          left: 10px;
+          top: 3px;
+        }
+      }
+    }
+    p.linkradio {
+      display: block;
+      margin: 0 0 10px;
+      padding: 0 0 10px;
+      border-bottom: 1px solid var(--border);
+      > label {
+        display: block;
+        position: relative;
+        padding: 5px 8px 5px 28px;
+        border-radius: 6px;
+        box-shadow: none;
+        &:hover {
+          background: var(--sf-surface);
+          box-shadow: none;
+        }
+      }
+      > input:checked + label {
+        background: none;
+        box-shadow: none;
+        color: var(--link);
+        &::before {
+          content: "✓";
+          position: absolute;
+          left: 10px;
+        }
+      }
+    }
+    #histoptions-t {
+      height: 202px;
+    }
+    input.submit {
+      width: 100%;
+      margin: 4px 0 0;
+      padding: 8px;
+      background: var(--link);
+      border-color: transparent;
+      color: #10131a;
+      font-weight: 600;
+      &:is(:hover, :focus-visible) {
+        background: #c5d9fc;
+      }
+    }
+  }
+  /* say what kind of entry was edited */
+  .history td.tc1_1 {
+    width: 160px;
+  }
+  .history tbody td.tc1_1 > a::before {
+    float: left;
+    color: var(--grayedout);
+    content: "";
+  }
+  .history td.tc1_1 > a[href^="/v"]::before {
+    content: "Visual novel";
+  }
+  .history td.tc1_1 > a[href^="/r"]::before {
+    content: "Release";
+  }
+  .history td.tc1_1 > a[href^="/p"]::before {
+    content: "Producer";
+  }
+  .history td.tc1_1 > a[href^="/s"]::before {
+    content: "Staff";
+  }
+  .history td.tc1_1 > a[href^="/c"]::before {
+    content: "Character";
+  }
+  .history td.tc1_1 > a[href^="/g"]::before {
+    content: "Tag";
+  }
+  .history td.tc1_1 > a[href^="/i"]::before {
+    content: "Trait";
+  }
+  .history td.tc1_1 > a[href^="/d"]::before {
+    content: "Doc";
+  }
+}
+
+@media (max-width: 1100px) {
+  main:has(> article > form[action="/hist"]) {
+    grid-template-columns: 220px minmax(0, 1fr);
+    column-gap: 24px;
+    .history td.tc1_1 {
+      width: 138px;
+    }
+    .history td.tc1_2 {
+      width: 40px;
+    }
+    .history td.tc2.tc2 {
+      width: 90px;
+      white-space: normal;
+    }
+    .history td.tc3.tc3 {
+      width: 100px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    > article:has(> form) > h1 {
+      font-size: 25px;
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  main:has(> article > form[action="/hist"]) {
+    display: block;
+    > article:has(> form) {
+      position: static;
+      max-height: none;
+      margin-bottom: 20px;
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  /* phone width: who and when on one line, the page under it */
+  main:has(> article > form[action="/hist"]) .history {
+    thead {
+      display: none;
+    }
+    table, tbody {
+      display: block;
+    }
+    tbody tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody tr > td:nth-child(n) {
+      display: block;
+      width: auto !important;
+      min-width: 0;
+      max-width: 100%;
+      padding: 0;
+      border: 0;
+      text-align: left;
+      white-space: normal;
+      font-size: 12px;
+    }
+    tbody tr > td.tc1_1 > a::before {
+      margin-right: 6px;
+    }
+    tbody tr > td.tc1_2:nth-child(n) {
+      margin-right: 12px;
+    }
+    tbody tr > td.tc2:nth-child(n) {
+      margin-right: 12px;
+    }
+    tbody tr > td.tc4:nth-child(n) {
+      flex: 0 0 100%;
+      margin-top: 4px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+/* Edit comparison (one revision of any entry) */
+/* first on the page, as VNDB has it; its solid ground keeps the novel's blurred backdrop off the text */
+main > article.revision.revision {
+  order: -12;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  column-gap: 24px;
+  align-items: baseline;
+  margin: 0;
+  padding: 0 0 56px;
+  border: 0;
+  background: var(--bodybg);
+  box-shadow: 0 0 0 100vmax var(--bodybg);
+  clip-path: inset(0 -100vmax 36px);
+  > h1 {
+    grid-area: 1 / 1;
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  > a.prev, > a.next, > p.center {
+    float: none;
+    margin: 0;
+    padding: 0;
+    width: auto;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  > a.prev {
+    grid-area: 1 / 2;
+  }
+  > p.center {
+    grid-area: 1 / 3;
+  }
+  > a.next {
+    grid-area: 1 / 4;
+  }
+  &:not(:has(> a.next)) > p.center {
+    margin-right: -24px;
+  }
+  > table, > div.rev {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 20px 0 0;
+    border: 0;
+    background: none;
+  }
+  > table {
+    table-layout: fixed;
+    border-collapse: collapse;
+    border-top: 1px solid var(--border);
+    tr, tr:nth-child(n) {
+      background: none;
+    }
+    tr {
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 14px 24px 14px 0;
+      border: 0;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--sf-dim);
+    }
+    > thead > tr > td {
+      width: auto;
+      line-height: 1.5;
+      &:first-child {
+        width: 150px;
+      }
+    }
+    > thead > tr:first-child > td > strong {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--maintext);
+    }
+    td[colspan] {
+      color: var(--maintext);
+      > strong:first-child {
+        display: block;
+        margin: 0 0 2px;
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--grayedout);
+        + br, + br + br {
+          display: none;
+        }
+      }
+    }
+    > tbody > tr > td:first-child {
+      font-size: 13px;
+      color: var(--grayedout);
+    }
+    td.tcval {
+      width: auto;
+      overflow-wrap: anywhere;
+      > b {
+        color: var(--grayedout) !important;
+        font-weight: 400;
+      }
+    }
+    .diff_del, .diff_add {
+      color: #fff;
+      border-radius: 2px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .diff_del small, .diff_add small {
+      color: inherit;
+    }
+    .diff_del {
+      background: #5b2a30;
+    }
+    .diff_add {
+      background: #1f4a33;
+    }
+  }
+  > div.rev {
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: #17181d;
+    box-shadow: 0 0 0 1px var(--border);
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.6;
+    > strong:nth-of-type(1) {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    > strong:nth-of-type(2) {
+      display: block;
+      margin: 10px 0 2px;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--grayedout);
+      + br, + br + br {
+        display: none;
+      }
+    }
+  }
+}
+
+main > article.revision + article:has(> .vndetails) {
+  border-top: 0;
+}
+
+@media (max-width: 800px) {
+  main > article.revision.revision {
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  main > article.revision.revision {
+    grid-template-columns: auto auto 1fr;
+    column-gap: 20px;
+    > h1 {
+      grid-area: 1 / 1 / 2 / -1;
+      margin-bottom: 10px;
+    }
+    > a.prev {
+      grid-area: 2 / 1;
+    }
+    > p.center.center {
+      grid-area: 2 / 2;
+      margin-right: 0;
+    }
+    > a.next {
+      grid-area: 2 / 3;
+    }
+    > table {
+      &, > thead, > tbody {
+        display: block;
+      }
+      tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 16px;
+        padding: 12px 0;
+      }
+      td, > thead > tr > td, > thead > tr > td:first-child {
+        width: auto;
+        padding: 0;
+      }
+      > thead > tr > td:first-child {
+        display: none;
+      }
+      > tbody > tr > td:first-child, td[colspan] {
+        grid-column: 1 / -1;
+      }
+      > tbody > tr > td:first-child {
+        margin-bottom: 4px;
+      }
+    }
+  }
+}

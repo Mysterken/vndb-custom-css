@@ -1,0 +1,577 @@
+/* Your novel list, votes and wishlist. */
+
+/* Your list, votes and wishlist */
+article:has(> .labelfilters) {
+  position: relative;
+}
+
+.labelfilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  text-align: left;
+}
+
+.labelfilters > br {
+  display: none;
+}
+
+main form:not(.ulistvn) .labelfilters > input.text {
+  order: 1;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 15px;
+  flex: 0 1 520px;
+}
+
+main form:not(.ulistvn) .labelfilters > input.submit:not([id]) {
+  order: 2;
+  margin: 0;
+  padding: 10px 22px;
+  background: var(--link);
+  border-color: var(--link);
+  color: #0c0d10;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+main form:not(.ulistvn) .labelfilters > input.submit:not([id]):hover {
+  background: #c4dafc;
+}
+
+/* label pills, the number of novels right after each */
+.labelfilters > .linkradio {
+  order: 3;
+  flex: 1 0 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  color: var(--grayedout);
+  word-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  line-height: 36px;
+  white-space: nowrap;
+}
+
+.labelfilters > .linkradio em {
+  width: 10px;
+  overflow: hidden;
+  color: transparent;
+  vertical-align: top;
+  display: inline;
+  white-space: normal;
+  word-spacing: 2px;
+}
+
+.labelfilters > .linkradio label {
+  display: inline-block;
+  padding: 0 12px;
+  line-height: 28px;
+  border: 1px solid var(--border);
+  color: var(--sf-dim);
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.labelfilters > .linkradio label::before {
+  content: none;
+}
+
+.labelfilters > .linkradio label:hover {
+  border-color: #a8c7fa80;
+  color: #fff;
+}
+
+.labelfilters > .linkradio input:checked + label {
+  background: #a8c7fa1f;
+  border-color: #a8c7fa4d;
+  color: var(--link);
+}
+
+.labelfilters > .linkradio input:focus-visible + label {
+  outline: 0;
+  box-shadow: 0 0 0 3px #a8c7fa26;
+}
+
+/* extra filters, then A to Z */
+.labelfilters > .xsearch {
+  order: 4;
+  flex: 1 0 100%;
+  margin: 0;
+}
+
+.labelfilters .xsearch table {
+  margin: 0;
+}
+
+.labelfilters > .browseopts {
+  order: 5;
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0 0 0 -2px;
+  padding: 0;
+}
+
+main form:not(.ulistvn) .labelfilters > .browseopts button {
+  min-width: 32px;
+  margin: 0;
+  padding: 5px 8px;
+  text-align: center;
+  background: none;
+  border-color: transparent;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+main form:not(.ulistvn) .labelfilters > .browseopts button:hover {
+  background: var(--sf-hover);
+}
+
+main form:not(.ulistvn) .labelfilters > .browseopts button.optselected {
+  background: #a8c7fa1f !important;
+}
+
+/* list tools beside the page title */
+main form:not(.ulistvn) .labelfilters > input.submit[id] {
+  top: var(--tools-top, 28px);
+  right: 0;
+  margin: 0;
+  padding: 6px 14px;
+  background: none;
+  border-color: var(--border);
+  color: var(--sf-dim);
+  font-size: 13px;
+  position: static;
+  order: -1;
+  border-radius: 8px;
+}
+
+main form:not(.ulistvn) .labelfilters > input.submit[id]:hover {
+  border-color: #a8c7fa80;
+  color: #fff;
+}
+
+main form:not(.ulistvn) .labelfilters > #savedefault {
+  right: 78px;
+}
+
+main form:not(.ulistvn) .labelfilters > #managelabels {
+  right: 214px;
+  margin-left: auto;
+}
+
+.managelabels:not(.hidden), .savedefault:not(.hidden), .exportlist:not(.hidden) {
+  margin: 18px 0 0;
+  padding: 18px 20px;
+  background: #17181d;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: left;
+}
+
+/* table view: title first, controls that stay quiet until you point at the row */
+.ulist table, .ulist thead, .ulist tbody {
+  display: block;
+  width: 100%;
+}
+
+.ulist tr {
+  display: flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+  background: none !important;
+  border-radius: 0;
+  gap: 12px;
+}
+
+.ulist thead tr {
+  padding-block: 10px;
+  border-bottom-color: var(--secborder);
+}
+
+.ulist tbody tr:hover {
+  background: #17181d !important;
+}
+
+.ulist tr > td {
+  flex: 0 0 96px;
+  box-sizing: border-box;
+  width: 96px;
+  padding: 0 !important;
+  text-align: left;
+  font-size: 13px;
+  color: var(--sf-dim);
+  flex-shrink: 1;
+  min-width: 74px;
+  white-space: nowrap;
+}
+
+.ulist thead td {
+  font-size: 12px;
+  color: var(--grayedout);
+  white-space: nowrap;
+}
+
+.ulist tr > td.tc_ulist {
+  order: -3;
+  flex-basis: 46px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.ulist tr > td.tc_title {
+  order: -2;
+  flex: 1 1 0;
+  font-size: 14px;
+  min-width: 180px;
+  white-space: normal;
+}
+
+.ulist tr > td.tc_labels {
+  order: -1;
+  flex-basis: 170px;
+}
+
+.ulist tr > td.tc_vote {
+  order: -1;
+  flex-basis: 70px;
+  min-width: 62px;
+}
+
+.ulist tr > td.tc_dev {
+  flex-basis: 150px;
+  white-space: normal;
+}
+
+.ulist tbody td.tc_title > a {
+  color: var(--maintext);
+  font-weight: 500;
+}
+
+.ulist tbody td.tc_title > a:hover {
+  color: var(--link);
+}
+
+main .ulist td:is(.tc_vote, .tc_labels) button {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 5px 10px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--sf-dim);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+main .ulist td.tc_vote button {
+  font-weight: 600;
+  color: var(--maintext);
+}
+
+main .ulist tr:hover td:is(.tc_vote, .tc_labels) button {
+  background: var(--sf-surface);
+  border-color: var(--secborder);
+}
+
+main .ulist td:is(.tc_vote, .tc_labels) button:hover {
+  border-color: #a8c7fa80 !important;
+}
+
+.ulist td.tc_date > div > div {
+  border: 1px solid var(--secborder);
+  border-radius: 8px;
+  padding: 6px;
+}
+
+/* cover view: a shelf of covers with the title on each, details when you point at one */
+.vngrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 18px;
+  padding: 20px 0 0;
+}
+
+.vngrid > div {
+  position: relative;
+  box-sizing: border-box;
+  width: auto;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 5 / 7;
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #17181d;
+  background-position: center top;
+  box-shadow: 0 0 0 1px var(--border);
+  transition: box-shadow .12s;
+}
+
+.vngrid > div:hover {
+  box-shadow: 0 0 0 2px #a8c7fa99;
+}
+
+/* covers: only the title until you point at one */
+.vngrid > div > a, .vngrid > div:hover > a, .vngrid > div.noimage > a {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  width: auto;
+  height: auto;
+  padding: 12px;
+  border: 0;
+  color: #fff;
+  background: linear-gradient(transparent 55%, #000000d9);
+  flex-flow: row wrap;
+  justify-content: flex-start;
+  align-content: flex-end;
+  align-items: center;
+  gap: 2px 3px;
+  font-size: 0;
+  line-height: 0;
+}
+
+.vngrid > div:hover > a {
+  background: linear-gradient(#000000a6, #000000e6);
+}
+
+.vngrid > div.noimage > a {
+  background: #17181d;
+}
+
+.vngrid > div.noimage:hover > a {
+  background: var(--sf-surface);
+}
+
+.vngrid > div > a > span:first-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-shadow: 0 1px 3px #000;
+}
+
+.vngrid > div:hover > a > span:first-child {
+  -webkit-line-clamp: 5;
+}
+
+.vngrid > div > a > table {
+  display: none;
+  margin: 8px 0 0;
+  width: 100%;
+  padding: 8px 0 0;
+  border-top: 1px solid #ffffff2e;
+  line-height: 1.6;
+  box-sizing: border-box;
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.vngrid table td:first-child {
+  color: #b9bcc7;
+  width: 68px;
+}
+
+.vngrid .ulist-widget-icon {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 8px;
+  float: none;
+  margin: 0 !important;
+  padding: 5px 6px 3px;
+  border-radius: 99px;
+  background: #0c0d10d9;
+  color: #fff;
+  font-size: 12px;
+}
+
+/* card view */
+.vncards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: 14px;
+  padding: 20px 0 0;
+}
+
+.vncards > div {
+  box-sizing: border-box;
+  min-width: 0;
+  gap: 14px;
+  padding: 12px;
+  background: #17181d;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color .12s;
+}
+
+.vncards > div:hover {
+  background: #17181d;
+  border-color: #a8c7fa66;
+}
+
+.vncards > div > div:nth-child(2) > a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--maintext);
+}
+
+.vncards > div > div:nth-child(2) > a:hover {
+  color: var(--link);
+}
+
+.vncards table {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--sf-dim);
+}
+
+.vncards table td {
+  padding: 0 10px 0 0;
+}
+
+.vncards table td:first-child {
+  color: var(--grayedout);
+}
+
+.vncards img {
+  border-radius: 6px;
+}
+
+.ulist thead td.tc_vote, .ulist thead td.tc_labels {
+  padding-left: 11px !important;
+  text-align: left;
+}
+
+.labelfilters > .linkradio input:checked + label::before {
+  content: "✓ ";
+}
+
+.labelfilters .xsearch, .labelfilters .xsearch td:first-child {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.labelfilters .xsearch > * {
+  margin-left: 0;
+}
+
+.managelabels form > fieldset, .managelabels form > fieldset > * {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+/* pop-up pickers and the column menu */
+#ds {
+  border: 1px solid var(--secborder) !important;
+  border-radius: 10px;
+  background: var(--sf-surface) !important;
+  box-shadow: 0 12px 32px #000a;
+  overflow: hidden;
+}
+
+#ds .search input {
+  box-sizing: border-box;
+  padding: 8px 10px;
+  background: #121317;
+  border: 0;
+  border-bottom: 1px solid var(--secborder);
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+.tableopts-cols > div > div {
+  width: 200px;
+  left: -160px;
+}
+
+#ds .search span {
+  top: 8px;
+  right: 9px;
+}
+
+#ds input[type=checkbox] {
+  border: 1px solid #5a5e6b;
+  border-radius: 4px;
+  background: #121317;
+}
+
+#ds input[type=checkbox]:checked {
+  border-color: var(--link);
+}
+
+#ds input[type=checkbox]:checked::before {
+  background-color: var(--link);
+}
+
+::selection {
+  background: #a8c7fa40;
+  color: #fff;
+}
+
+/* list tools share the title's line */
+.labelfilters:has(> #exportlist) {
+  margin-top: -50px;
+}
+
+.labelfilters:has(> #exportlist)::before {
+  content: "";
+  order: 0;
+  flex: 0 0 100%;
+  height: 0;
+  margin-top: -14px;
+}
+
+/* where you are: current page and current view */
+main nav > menu:is(.browsetabs, .tableopts) > li > a.highlightselected {
+  color: var(--link);
+  border-bottom-color: var(--link) !important;
+}
+
+/* aligned numbers, and the same details by keyboard as by mouse */
+.ulist td, .vngrid table, .vncards table {
+  font-variant-numeric: tabular-nums;
+}
+
+main .ulist tr:focus-within td:is(.tc_vote, .tc_labels) button {
+  background: var(--sf-surface);
+  border-color: var(--secborder);
+}
+
+.vngrid > div > a:focus-visible {
+  outline: 0;
+  background: linear-gradient(#000000a6, #000000e6);
+}
+
+.vngrid table td {
+  padding: 0;
+  vertical-align: top;
+}
+
+.vngrid table td:last-child {
+  text-align: right;
+}

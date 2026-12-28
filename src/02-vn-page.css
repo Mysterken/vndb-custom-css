@@ -1,0 +1,1358 @@
+/* The visual novel page, including the folding "User options" box. */
+
+/* Visual novel page */
+main:has(> article > .vndetails) {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+main > article:has(> .vndetails) {
+  order: -5;
+  display: flow-root;
+  padding: 0;
+  margin: 0 0 28px;
+}
+
+main > article:has(> .vndetails) > h1 {
+  font-size: 38px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin: 0;
+}
+
+main > article:has(> .vndetails) > h2.alttitle {
+  font-size: 18px;
+  margin: 6px 0 0;
+  color: var(--alttitle);
+}
+
+main > article:has(> .vndetails) > p.itemmsg {
+  font-size: 13px;
+  font-style: normal;
+  padding: 8px 0 0 24px;
+}
+
+main > article:has(> .vndetails) > p.itemmsg, main > article:has(> .vndetails) > p.itemmsg a {
+  color: var(--grayedout);
+}
+
+main > article:has(> .vndetails) > .clearfloat {
+  display: none;
+}
+
+main > article:has(> .vndetails) + nav {
+  order: -9;
+  margin: 0 0 24px;
+}
+
+/* cover and facts on the right, everything else on the left */
+main div.vndetails {
+  max-width: none;
+  margin: 0;
+  padding-top: 24px;
+}
+
+div.vndetails > div.vnimg {
+  float: right;
+  clear: right;
+  width: var(--sf-rail);
+  margin: 0 0 14px 28px;
+  font-size: 13px;
+}
+
+div.vnimg .imghover {
+  width: 100% !important;
+}
+
+div.vnimg .imghover:has(> a img) {
+  height: auto !important;
+}
+
+div.vnimg img {
+  display: block;
+  margin-bottom: 8px;
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 8px;
+}
+
+div.vndetails > table, div.vndetails > table > tbody {
+  display: block;
+  float: none;
+  max-width: none;
+  width: auto;
+}
+
+div.vndetails > table > tbody > tr {
+  display: flex;
+  gap: 12px;
+  float: right;
+  clear: right;
+  width: var(--sf-rail);
+  margin-left: 28px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+div.vndetails > table > tbody > tr > td {
+  padding: 0;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+div.vndetails > table > tbody > tr > td:first-child:not([colspan]) {
+  flex: 0 0 76px;
+  color: var(--grayedout);
+}
+
+div.vndetails > table > tbody > tr:not(.nostripe) > td:not(.titles) {
+  max-height: 124px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #4a4d59 transparent;
+}
+
+div.vndetails td.titles summary table {
+  margin-top: -20px;
+}
+
+div.vndetails td.titles table {
+  margin-left: 86px;
+}
+
+div.vndetails > table > tbody > tr.nostripe {
+  display: block;
+  float: none;
+  clear: none;
+  width: auto;
+  margin-left: 0;
+  margin-right: calc(var(--sf-rail) + var(--sf-gap));
+  padding: 0 0 24px;
+  border: 0;
+  font-size: 14px;
+}
+
+div.vndetails > table > tbody > tr.nostripe > td {
+  display: block;
+  width: auto;
+}
+
+/* long descriptions scroll inside their own box */
+div.vndetails h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.vndesc p {
+  padding: 0 12px 20px 0 !important;
+  margin: 0 !important;
+  max-height: 34em;
+  overflow-y: auto;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #d0d2da;
+  scrollbar-width: thin;
+  scrollbar-color: #6b6f7d transparent;
+  mask-image: linear-gradient(#000 calc(100% - 22px), transparent);
+}
+
+/* your list: label, vote and dates share one grid, notes below */
+.ulistvn {
+  position: relative;
+  display: flow-root;
+  background: #17181d;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  --uo: 0;
+  transition: --uo 0s 100000s !important;
+  padding: 0 !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ulistvn > span {
+  height: auto;
+  font-size: 12px;
+  line-height: 20px;
+  padding: 2px 12px;
+  border-radius: 99px;
+  background: #ffffff0d;
+}
+
+.ulistvn table {
+  clear: both;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.ulistvn table tr {
+  display: block;
+  background: none !important;
+}
+
+.ulistvn table tr:has(.notes) {
+  order: 9;
+  grid-column: 1 / -1;
+}
+
+.ulistvn table td {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: auto !important;
+  padding: 0 !important;
+}
+
+.ulistvn table td:first-child {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--grayedout);
+  margin-bottom: 6px;
+}
+
+.ulistvn table td.notes {
+  display: block;
+}
+
+.ulistvn button.ds, .ulistvn select, .ulistvn input.text {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100% !important;
+  height: 38px;
+  margin: 0;
+  padding: 0 12px;
+  background: #121317;
+  border: 1px solid var(--secborder);
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.ulistvn button.ds {
+  padding-right: 26px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ulistvn button.ds > svg:last-child {
+  top: 0;
+  bottom: 0;
+  right: 8px;
+  margin-block: auto;
+}
+
+.ulistvn textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  margin: 0;
+  padding: 10px 12px;
+  background: #121317;
+  border: 1px solid var(--secborder);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.ulistvn .vote > a:not([href="#"]) {
+  flex: none;
+  font-size: 12px;
+}
+
+/* the speech bubble that opens notes and dates sits next to the title */
+.ulistvn .vote > a[href="#"], .ulistvn .labels + td > a[href="#"] {
+  font-size: 0;
+  line-height: 24px;
+  padding: 0 12px;
+  border: 1px solid var(--secborder);
+  border-radius: 99px;
+  position: absolute !important;
+  top: auto !important;
+  bottom: 20px;
+  left: 20px !important;
+  right: auto !important;
+}
+
+.ulistvn .vote > a[href="#"]::after, .ulistvn .labels + td > a[href="#"]::after {
+  content: "+ Notes and dates";
+  font-size: 12px;
+}
+
+.ulistvn table:has(.notes) .vote > a[href="#"]::after,
+.ulistvn table:has(.notes) .labels + td > a[href="#"]::after {
+  content: "Hide notes and dates";
+}
+
+/* tags */
+#tagops {
+  text-align: left;
+  padding: 0;
+  font-size: 13px;
+}
+
+#tagops::before {
+  content: "Tags";
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+#tagops label, #tagops label.sec, #tagops label.lst {
+  display: inline-block;
+  margin: 0 6px 0 0;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  color: var(--grayedout);
+  user-select: none;
+}
+
+#tagops label:hover {
+  color: #fff;
+}
+
+#tagops input:checked + label {
+  background: #a8c7fa1f;
+  border-color: #a8c7fa4d;
+  color: var(--link);
+}
+
+/* spoiler level and summary/all are pick-one switches */
+#tagops label[for^=tag_] {
+  margin: 0 0 0 -1px;
+  border-radius: 0;
+}
+
+#tagops label.sec {
+  margin-left: 14px;
+  border-radius: 99px 0 0 99px;
+}
+
+#tagops label[for=tag_spoil_all], #tagops label.lst {
+  border-radius: 0 99px 99px 0;
+}
+
+div#vntags {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  line-height: 33px;
+  height: 33px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #6b6f7d transparent;
+}
+
+/* height depends on how many tags exist, not how many are shown, so filters do not move the page */
+#vntags:has(> :nth-child(7 of span:not(.cut2))) {
+  height: 66px;
+}
+
+#vntags:has(> :nth-child(13 of span:not(.cut2))) {
+  height: 99px;
+}
+
+#vntags:has(> :nth-child(19 of span:not(.cut2))) {
+  height: 132px;
+}
+
+#vntags:has(> :nth-child(25 of span:not(.cut2))) {
+  height: 165px;
+}
+
+#vntags:has(> :nth-child(31 of span:not(.cut2))) {
+  height: 198px;
+}
+
+#vntags:has(> :nth-child(37 of span:not(.cut2))) {
+  height: 231px;
+}
+
+#tag_toggle_all:checked ~ #vntags {
+  height: auto;
+}
+
+#vntags sup {
+  line-height: 0;
+  font-size: 10px;
+}
+
+#vntags > span {
+  margin: 0 5px 0 0;
+  padding: 5px 11px;
+  background: var(--sf-surface);
+  border-radius: 6px;
+}
+
+#vntags > span:hover {
+  background: #a8c7fa26;
+}
+
+#vntags > span a {
+  font-size: 13px !important;
+  color: var(--maintext);
+}
+
+#vntags > span.cat_tech a {
+  color: #9fb4d8;
+}
+
+#vntags > span.cat_ero a {
+  color: #e8a9bd;
+}
+
+#vntags > span a.standout {
+  color: var(--standout);
+}
+
+#vntags > span a.grayedout {
+  color: var(--grayedout);
+}
+
+#vntags small {
+  font-size: 11px;
+  margin-left: 3px;
+  opacity: .8;
+}
+
+/* screenshots: a big one, with all previews (VNDB allows 10 at most) in one row below */
+main:has(> article > .vndetails) > #screenshots {
+  order: -8;
+  position: relative;
+  border: 0;
+  margin: 0 0 24px;
+  padding: 0;
+  width: var(--sf-w);
+  height: var(--sf-strip);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 20px 66px;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 6px 10px;
+  justify-content: start;
+}
+
+#screenshots > h1 {
+  display: none;
+}
+
+/* release names above the row: shown whole or, when there is no room, as icons only; pointing at the images shows the name */
+#screenshots > p.rel {
+  grid-row: 1;
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  gap: 20px 3px;
+  height: 20px;
+  line-height: 20px;
+  text-overflow: clip;
+}
+
+#screenshots > p.rel a {
+  color: var(--sf-dim);
+}
+
+#screenshots > div.scr {
+  grid-row: 2;
+  display: flex;
+  gap: 6px;
+  padding: 0;
+}
+
+#screenshots > div.scr:empty {
+  display: none;
+}
+
+#screenshots a.scrlnk {
+  box-sizing: border-box;
+  width: calc((var(--sf-w) - 100px) / 10);
+  height: 66px;
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: #0c0d10;
+  overflow: hidden;
+  transition: border-color .12s;
+}
+
+#screenshots a.scrlnk img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  transition: opacity .12s;
+  opacity: 1;
+}
+
+#screenshots a.scrlnk:hover, #screenshots a.scrlnk:focus {
+  border-color: var(--link);
+}
+
+#screenshots a.scrlnk:hover img, #screenshots a.scrlnk:focus img {
+  opacity: 1;
+}
+
+#screenshots a.nsfw {
+  border-color: #f28b8280;
+}
+
+#screenshots > p.mainopts {
+  position: absolute;
+  z-index: 6;
+  float: none;
+  margin: 0;
+  padding: 4px;
+  border-radius: 99px;
+  font-size: 12px;
+  top: auto;
+  bottom: calc(100% + 6px);
+  right: 0;
+  background: none;
+}
+
+#screenshots > p.mainopts label {
+  display: inline-block;
+  margin: 0;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 99px;
+  color: var(--grayedout);
+}
+
+#screenshots > p.mainopts label:hover {
+  color: #fff;
+}
+
+#scrhide_s0:checked ~ #screenshots label[for=scrhide_s0],
+#scrhide_s1:checked ~ #screenshots label[for=scrhide_s1],
+#scrhide_s2:checked ~ #screenshots label[for=scrhide_s2],
+#scrhide_v0:checked ~ #screenshots label[for=scrhide_v0],
+#scrhide_v1:checked ~ #screenshots label[for=scrhide_v1],
+#scrhide_v2:checked ~ #screenshots label[for=scrhide_v2] {
+  background: #a8c7fa26;
+  color: var(--link);
+}
+
+/* Tabs under the title and screenshots beside the cover. VNDB's markup puts them elsewhere, so they
+   are placed against the details box with CSS anchor positioning. Browsers without it keep them
+   in the normal flow: everything that depends on anchors is inside this @supports block. */
+@supports (top: anchor(--vn top)) {
+  /* tabs under the title, screenshots beside the cover */
+  div.vndetails {
+    anchor-name: --vn;
+    padding-top: 86px !important;
+  }
+  main > article:has(> .vndetails) + nav {
+    position: absolute;
+    top: calc(anchor(--vn top) + 12px);
+    left: 0;
+    right: 0;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    margin: 0;
+  }
+  main:has(> article > .vndetails) > #screenshots {
+    position: absolute;
+    top: calc(anchor(--vn top) + 86px);
+    left: 0;
+    margin: 0;
+  }
+  main:has(> #screenshots) div.vndetails > table > tbody > tr.nostripe:not(.nostripe ~ .nostripe) {
+    padding-top: calc(var(--sf-strip) + 24px);
+  }
+}
+
+/* on the covers, tags, characters, reviews and quotes tabs: go straight to that content */
+main:has(> article > .vndetails):has(> nav > menu:first-child > li:first-child:not(.tabselected)) div.vndetails > *,
+main:has(> article > .vndetails):has(> nav > menu:first-child > li:first-child:not(.tabselected)) > article:has(> .vndetails) > #tagops {
+  display: none;
+}
+
+main:has(> article > .vndetails):has(> nav > menu:first-child > li:first-child:not(.tabselected)) div.vndetails {
+  padding-top: 60px !important;
+}
+
+main:has(> article > .vndetails):has(> nav > menu:first-child > li:first-child:not(.tabselected)) > article:has(> .vndetails) {
+  margin: 0;
+}
+
+main:has(> article > .vndetails):has(> nav > menu:first-child > li:first-child:not(.tabselected)) > article:has(> .vndetails) + nav + article {
+  border-top: 0;
+}
+
+main > article:has(> .vndetails) + nav a[name], main:has(> article > .vndetails) :target {
+  scroll-margin-top: 420px;
+}
+
+/* characters tab: two columns of cards */
+main:has(> article > .vndetails) > article:has(> .chardetails) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 540px), 1fr));
+  gap: 16px;
+}
+
+main:has(> article > .vndetails) > article:has(> .chardetails) > :not(.chardetails) {
+  grid-column: 1 / -1;
+}
+
+main:has(> article > .vndetails) > article:has(> .chardetails) > .clearfloat {
+  display: none;
+}
+
+main:has(> article > .vndetails) .chardetails:nth-child(1 of .chardetails):nth-last-child(1 of .chardetails) {
+  grid-column: 1 / -1;
+}
+
+main:has(> article > .vndetails) > article:has(> .chardetails) > p.mainopts {
+  position: relative;
+  z-index: 2;
+  justify-self: end;
+  grid-row: 1;
+  margin: 0;
+}
+
+main:has(> article > .vndetails) > article:has(> .chardetails) > h1 {
+  grid-row: 1;
+  margin: 0;
+}
+
+main:has(> article > .vndetails) .chardetails {
+  box-sizing: border-box;
+  display: flex;
+  gap: 20px;
+  width: auto;
+  margin: 0;
+  padding: 18px;
+  background: #17181d;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 13px;
+  transition: border-color .12s;
+}
+
+main:has(> article > .vndetails) .chardetails:hover {
+  border-color: #a8c7fa66;
+}
+
+main:has(> article > .vndetails) .chardetails > .clearfloat {
+  display: none;
+}
+
+main:has(> article > .vndetails) .charimg {
+  float: none;
+  flex: 0 0 160px;
+  width: 160px;
+  margin: 0;
+}
+
+.charimg .imghover {
+  max-width: 100%;
+}
+
+main:has(> article > .vndetails) .charimg .imghover:has(> a img, > img) {
+  width: 100% !important;
+  height: auto !important;
+}
+
+main:has(> article > .vndetails) .charimg img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+main:has(> article > .vndetails) .chardetails > table {
+  float: none;
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  display: block;
+}
+
+main:has(> article > .vndetails) .chardetails > table > thead td {
+  padding: 0 0 8px;
+  color: var(--grayedout);
+}
+
+.chardetails > table > thead a {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--maintext);
+}
+
+main:has(> article > .vndetails) .chardetails td.key {
+  width: 84px;
+  color: var(--grayedout);
+}
+
+.chardetails td.key a {
+  color: inherit;
+}
+
+main:has(> article > .vndetails) .chardetails > table > tbody > tr > td {
+  padding: 3px 0;
+}
+
+.chardetails .chardesc h2 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+main .chardesc p {
+  padding: 0 8px 18px 0;
+  max-height: 17em;
+  mask-image: linear-gradient(#000 calc(100% - 20px), transparent);
+  overflow-y: auto;
+  color: #d0d2da;
+  scrollbar-width: thin;
+  scrollbar-color: #6b6f7d transparent;
+}
+
+/* covers tab: even cards */
+.vncovers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.vncovers > div {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  background: #17181d;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 13px;
+  transition: border-color .12s;
+}
+
+.vncovers > div:hover {
+  border-color: #a8c7fa66;
+}
+
+.vncovers > div > div {
+  width: 100% !important;
+}
+
+.vncovers .imghover {
+  width: 100% !important;
+  height: 300px !important;
+  margin: 0 0 12px;
+  border-radius: 8px;
+  background: #0c0d10;
+  overflow: hidden;
+}
+
+.vncovers .imghover > a:has(img) {
+  display: block;
+  height: 100%;
+}
+
+.vncovers .imghover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.vncovers h3 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--grayedout);
+}
+
+.vncovers p {
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  color: var(--sf-dim);
+}
+
+.vncovers p + p {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.vncovers p > a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--maintext);
+}
+
+.vncovers p > a:hover {
+  color: var(--link);
+}
+
+.vncovers .votes summary {
+  padding: 1px 9px;
+  border-radius: 99px;
+  background: #a8c7fa1a;
+  color: var(--link);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.vncovers .votes[open] {
+  max-height: 140px;
+  margin-bottom: 10px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.releases td.tc1 {
+  padding-left: 0;
+  color: var(--sf-dim);
+}
+
+.releases tr:hover {
+  background: var(--sf-surface);
+}
+
+.releases td.tc_rlist ul, .releases td.tc_links ul {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.vnstaff li.vnstaff_head {
+  color: var(--grayedout);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+div.charsum_list {
+  text-align: left;
+}
+
+div.charsum_list .charsum_bubble {
+  background: var(--sf-surface);
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.summarize_more {
+  height: auto;
+  padding: 6px;
+  border: 0;
+  background: var(--sf-surface);
+  border-radius: 8px;
+  margin: 0 0 28px;
+}
+
+main > footer {
+  margin-top: 24px;
+}
+
+html, body {
+  overflow-x: clip;
+}
+
+/* The backdrop behind the title is the first screenshot, blurred and darkened. CSS cannot copy an
+   image address into a background, so the screenshot element itself is stretched into place. */
+#scrhide_s0:checked ~ #scrhide_v0:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v0)):not(.scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v0)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s0:not(.scrlnk_v0)) img,
+#scrhide_s0:checked ~ #scrhide_v1:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v1)):not(.scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v1)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s0:not(.scrlnk_v1)) img,
+#scrhide_s0:checked ~ #scrhide_v2:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s0):not(.scr:has(> .scrlnk.scrlnk_s0) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s0) img,
+#scrhide_s1:checked ~ #scrhide_v0:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v0)):not(.scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v0)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s1:not(.scrlnk_v0)) img,
+#scrhide_s1:checked ~ #scrhide_v1:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v1)):not(.scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v1)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s1:not(.scrlnk_v1)) img,
+#scrhide_s1:checked ~ #scrhide_v2:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s1):not(.scr:has(> .scrlnk.scrlnk_s1) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s1) img,
+#scrhide_s2:checked ~ #scrhide_v0:checked ~ #screenshots > .scr:has(> .scrlnk:not(.scrlnk_v0)):not(.scr:has(> .scrlnk:not(.scrlnk_v0)) ~ .scr) > :nth-child(1 of .scrlnk:not(.scrlnk_v0)) img,
+#scrhide_s2:checked ~ #scrhide_v1:checked ~ #screenshots > .scr:has(> .scrlnk:not(.scrlnk_v1)):not(.scr:has(> .scrlnk:not(.scrlnk_v1)) ~ .scr) > :nth-child(1 of .scrlnk:not(.scrlnk_v1)) img,
+#scrhide_s2:checked ~ #scrhide_v2:checked ~ #screenshots > .scr:has(> .scrlnk):not(.scr:has(> .scrlnk) ~ .scr) > :nth-child(1 of .scrlnk) img {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: -270px;
+  left: calc(max(28px, (100vw - 1320px) / 2) * -1 - 60px);
+  width: calc(100vw + 120px) !important;
+  height: 560px !important;
+  max-width: none;
+  object-fit: cover;
+  opacity: .75 !important;
+  filter: blur(20px) saturate(1.3) brightness(.45);
+  mask-image: linear-gradient(#000 25%, transparent);
+}
+
+#scrhide_s0:checked ~ #scrhide_v0:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v0)):not(.scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v0)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s0:not(.scrlnk_v0)),
+#scrhide_s0:checked ~ #scrhide_v1:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v1)):not(.scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v1)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s0:not(.scrlnk_v1)),
+#scrhide_s0:checked ~ #scrhide_v2:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s0):not(.scr:has(> .scrlnk.scrlnk_s0) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s0),
+#scrhide_s1:checked ~ #scrhide_v0:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v0)):not(.scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v0)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s1:not(.scrlnk_v0)),
+#scrhide_s1:checked ~ #scrhide_v1:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v1)):not(.scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v1)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s1:not(.scrlnk_v1)),
+#scrhide_s1:checked ~ #scrhide_v2:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s1):not(.scr:has(> .scrlnk.scrlnk_s1) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s1),
+#scrhide_s2:checked ~ #scrhide_v0:checked ~ #screenshots > .scr:has(> .scrlnk:not(.scrlnk_v0)):not(.scr:has(> .scrlnk:not(.scrlnk_v0)) ~ .scr) > :nth-child(1 of .scrlnk:not(.scrlnk_v0)),
+#scrhide_s2:checked ~ #scrhide_v1:checked ~ #screenshots > .scr:has(> .scrlnk:not(.scrlnk_v1)):not(.scr:has(> .scrlnk:not(.scrlnk_v1)) ~ .scr) > :nth-child(1 of .scrlnk:not(.scrlnk_v1)),
+#scrhide_s2:checked ~ #scrhide_v2:checked ~ #screenshots > .scr:has(> .scrlnk):not(.scr:has(> .scrlnk) ~ .scr) > :nth-child(1 of .scrlnk) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  vertical-align: top;
+  background: #a8c7fa26 !important;
+  border-color: #a8c7fa66 !important;
+}
+
+#scrhide_s0:checked ~ #scrhide_v0:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v0)):not(.scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v0)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s0:not(.scrlnk_v0))::before,
+#scrhide_s0:checked ~ #scrhide_v1:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v1)):not(.scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v1)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s0:not(.scrlnk_v1))::before,
+#scrhide_s0:checked ~ #scrhide_v2:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s0):not(.scr:has(> .scrlnk.scrlnk_s0) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s0)::before,
+#scrhide_s1:checked ~ #scrhide_v0:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v0)):not(.scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v0)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s1:not(.scrlnk_v0))::before,
+#scrhide_s1:checked ~ #scrhide_v1:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v1)):not(.scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v1)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s1:not(.scrlnk_v1))::before,
+#scrhide_s1:checked ~ #scrhide_v2:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s1):not(.scr:has(> .scrlnk.scrlnk_s1) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s1)::before,
+#scrhide_s2:checked ~ #scrhide_v0:checked ~ #screenshots > .scr:has(> .scrlnk:not(.scrlnk_v0)):not(.scr:has(> .scrlnk:not(.scrlnk_v0)) ~ .scr) > :nth-child(1 of .scrlnk:not(.scrlnk_v0))::before,
+#scrhide_s2:checked ~ #scrhide_v1:checked ~ #screenshots > .scr:has(> .scrlnk:not(.scrlnk_v1)):not(.scr:has(> .scrlnk:not(.scrlnk_v1)) ~ .scr) > :nth-child(1 of .scrlnk:not(.scrlnk_v1))::before,
+#scrhide_s2:checked ~ #scrhide_v2:checked ~ #screenshots > .scr:has(> .scrlnk):not(.scr:has(> .scrlnk) ~ .scr) > :nth-child(1 of .scrlnk)::before {
+  content: "View all";
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--link);
+}
+
+#screenshots > p.rel > * {
+  flex: none;
+}
+
+#screenshots > p.rel > a {
+  white-space: nowrap;
+}
+
+#screenshots > p.rel:is(:hover, :focus-within, :has(+ .scr:is(:hover, :focus-within))) {
+  flex-wrap: nowrap;
+  overflow: visible;
+  position: relative;
+  z-index: 3;
+}
+
+#screenshots > p.rel:is(:hover, :focus-within, :has(+ .scr:is(:hover, :focus-within))) > a {
+  color: var(--maintext);
+}
+
+#screenshots > p.rel:nth-last-of-type(1):not(:nth-child(-n+4)):is(:hover, :focus-within, :has(+ .scr:is(:hover, :focus-within))) {
+  justify-content: flex-end;
+}
+
+#screenshots:has(> .scr:hover, > p.rel:hover) > p.rel:not(:hover, :has(+ .scr:hover)) {
+  visibility: hidden;
+}
+
+#screenshots > p.rel::before {
+  content: "";
+  width: 0;
+  height: 20px;
+  margin-right: -3px;
+}
+
+@media (max-width: 760px) {
+  /* novel page in one column */
+  main > article:has(> .vndetails) > h1 {
+    font-size: 30px;
+  }
+  div.vndetails > div.vnimg {
+    float: none;
+    width: min(100%, 270px);
+    margin: 0 auto 24px;
+  }
+  div.vndetails > table > tbody {
+    display: flex;
+    flex-direction: column;
+  }
+  div.vndetails > table > tbody > tr {
+    float: none;
+    order: 2;
+    width: auto;
+    margin-left: 0;
+  }
+  main:has(> article > .vndetails) div.vndetails.vndetails > table > tbody > tr.nostripe.nostripe {
+    order: 1;
+    margin-right: 0;
+    padding-top: 0 !important;
+  }
+  /* the blurred backdrop belongs behind the title, wherever the screenshots are */
+  main:has(> article > .vndetails) > #screenshots#screenshots {
+    top: auto;
+    order: -4;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0 0 28px;
+    padding: 20px 0 0;
+    border-top: 1px solid #2a2c34;
+    position: static;
+    > h1 {
+      display: block;
+      font-size: 20px;
+      margin: 0 0 12px;
+    }
+    > p.rel {
+      width: auto;
+      margin: 14px 0 6px;
+    }
+    > p.mainopts {
+      position: static;
+      width: max-content;
+      max-width: 100%;
+      margin: 0 0 8px;
+    }
+    > div.scr {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+      gap: 8px;
+    }
+    a.scrlnk {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+    a.scrlnk > img {
+      top: -120px !important;
+      left: -76px !important;
+    }
+  }
+  main:has(> article > .vndetails) > article:has(> .chardetails) > p.mainopts {
+    grid-row: auto;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  main > article > p.itemmsg {
+    float: none !important;
+    position: static !important;
+    padding: 0 0 6px !important;
+    text-align: left !important;
+  }
+  main:has(> article > .vndetails) .charimg {
+    flex-basis: 104px;
+    width: 104px;
+  }
+}
+
+@media (max-width: 1000px) {
+  main > article:has(> .vndetails) + nav {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+    > menu > li {
+      flex: none;
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  main:has(> article > .vndetails) > #screenshots#screenshots a.scrlnk {
+    position: static;
+  }
+  body > header > nav > menu:not(:has(li)) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .ulistvn table tr:has(select + select) {
+    grid-column: 1 / -1;
+  }
+  main:has(> article > .vndetails) .chardetails td.key {
+    width: 94px;
+    font-size: 12px;
+  }
+  main:has(form .labelfilters > input.submit[id]) > form > article:first-of-type h1 {
+    margin-bottom: 58px;
+  }
+  main form:not(.ulistvn) .labelfilters {
+    --tools-top: 66px ;
+  }
+}
+
+@media (max-width: 640px) {
+  /* novel page on phones, as a store page: cover beside the title, screenshots right below */
+  main:has(> article > .vndetails):not(:has(> .revision)):not(:has(> nav > menu:first-child > li:first-child:not(.tabselected))) {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: start;
+    /* the developer line sits under the title */
+    grid-template-rows: none;
+    > *, > article:first-of-type > *, > article > .vndetails > table > tbody > tr {
+      grid-column: 1 / -1;
+      min-width: 0;
+    }
+    > article:has(> .vndetails),
+    > article > .vndetails,
+    > article > .vndetails > table,
+    > article > .vndetails > table > tbody {
+      display: contents !important;
+    }
+    > article:has(> .vndetails) > * {
+      order: -20;
+    }
+    > article > p.itemmsg {
+      order: -29;
+    }
+    > article > p.itemmsg:has(> a[href^="/report"]):not(:has(> :not(a[href^="/report"]))) {
+      grid-area: auto / 1 / auto / 3;
+      order: -6;
+      padding: 14px 0 24px !important;
+    }
+    > article > .vndetails > .vnimg.vnimg {
+      font-size: 12px;
+      line-height: 18px;
+    }
+    > article:has(> .vndetails) > h1 {
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+    > article:has(> .vndetails) > h2.alttitle {
+      font-size: 14px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    > nav.nav, > article:has(> .vndetails) + nav {
+      grid-area: 5 / 1 / 6 / 3;
+      position: static;
+      margin: 0 0 14px;
+      order: -30;
+    }
+    > article > .vndetails > table > tbody > tr.nostripe.nostripe {
+      order: -22;
+      padding: 0 0 24px !important;
+    }
+    > article > .vndetails > table > tbody > tr:not(.nostripe) {
+      order: -21;
+    }
+    > article > .vndetails > table > tbody > tr:nth-child(1 of :not(.nostripe):has(> td:nth-child(2) > a[href^="/p"])) {
+      display: block;
+      border: 0;
+      line-height: 20px;
+      > td {
+        display: inline;
+        font-size: 13px;
+      }
+      > td:first-child::after {
+        content: " ";
+      }
+    }
+    > article > .vndetails > table > tbody > tr:has(> td > a:is(.mylengthvote, [href*="lengthvote"])) {
+      display: block;
+      border: 0;
+      line-height: 20px;
+      max-height: none;
+      > td {
+        display: inline;
+        font-size: 13px;
+      }
+      > td:first-child::after {
+        content: " ";
+      }
+      a.mylengthvote {
+        float: none;
+        margin-right: 8px;
+      }
+    }
+    .ulistvn table.compact tr:has(> .vote) {
+      min-width: 0;
+    }
+    .ulistvn table.compact {
+      grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    }
+    > #screenshots#screenshots {
+      order: -25;
+      max-width: none;
+      width: auto;
+      justify-self: stretch;
+      margin: 0 -16px 26px;
+      padding: 0 16px;
+      border: 0;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      grid-template-rows: 38px 26px auto;
+      column-gap: 10px;
+      justify-content: start;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: 16px;
+      > h1 {
+        display: none;
+      }
+      > p.mainopts {
+        grid-area: 1 / 1;
+        position: static;
+        width: 0;
+        line-height: 30px;
+        white-space: nowrap;
+        margin: 0 0 0 82px;
+        padding: 0;
+        background: none;
+      }
+      > p.rel {
+        grid-row: 2;
+        width: 0;
+        min-width: 100%;
+        margin: 0;
+        flex-wrap: nowrap;
+        overflow: hidden;
+      }
+      > div.scr:not(:empty) {
+        grid-row: 3;
+        display: flex;
+        gap: 10px;
+      }
+      > div.scr:empty {
+        display: none;
+      }
+      > div.scr:not(:empty) {
+        min-width: 200px;
+      }
+      a.scrlnk {
+        flex: none;
+        width: auto;
+        height: 156px;
+        aspect-ratio: auto;
+        border-radius: 8px;
+        > img {
+          width: auto;
+          height: 100%;
+        }
+      }
+    }
+    > article > .vndetails > .vnimg.vnimg {
+      grid-area: auto / 1 / auto / -1 !important;
+      order: -40 !important;
+      justify-self: center;
+      width: 236px;
+      margin: 8px 0 14px;
+      text-align: center;
+      .imghover {
+        box-shadow: 0 14px 40px #0009;
+        border-radius: 8px;
+      }
+    }
+    > article:has(> .vndetails) > h1 {
+      grid-area: auto / 1 / auto / -1 !important;
+      order: -38 !important;
+      margin: 6px 0 0;
+      font-size: 28px;
+      text-align: center;
+      text-wrap: balance;
+    }
+    > article:has(> .vndetails) > h2.alttitle {
+      grid-area: auto / 1 / auto / -1 !important;
+      order: -37 !important;
+      margin: 4px 0 6px;
+      text-align: center;
+      text-wrap: balance;
+    }
+    > article > .vndetails > table > tbody > tr:nth-child(1 of :not(.nostripe):has(> td:nth-child(2) > a[href^="/p"])) {
+      grid-area: auto / 1 / auto / -1 !important;
+      order: -36 !important;
+      padding: 2px 0;
+      text-align: center;
+    }
+    > article > .vndetails > table > tbody > tr:has(> td > a:is(.mylengthvote, [href*="lengthvote"])) {
+      grid-area: auto / 1 / auto / -1 !important;
+      order: -35 !important;
+      padding: 2px 0 14px;
+      text-align: center;
+    }
+    > article:has(> .vndetails) + nav {
+      grid-area: auto / 1 / auto / -1 !important;
+      order: -34 !important;
+    }
+  }
+  #scrhide_s0:checked ~ #scrhide_v0:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v0)):not(.scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v0)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s0:not(.scrlnk_v0)),
+  #scrhide_s0:checked ~ #scrhide_v1:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v1)):not(.scr:has(> .scrlnk.scrlnk_s0:not(.scrlnk_v1)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s0:not(.scrlnk_v1)),
+  #scrhide_s0:checked ~ #scrhide_v2:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s0):not(.scr:has(> .scrlnk.scrlnk_s0) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s0),
+  #scrhide_s1:checked ~ #scrhide_v0:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v0)):not(.scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v0)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s1:not(.scrlnk_v0)),
+  #scrhide_s1:checked ~ #scrhide_v1:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v1)):not(.scr:has(> .scrlnk.scrlnk_s1:not(.scrlnk_v1)) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s1:not(.scrlnk_v1)),
+  #scrhide_s1:checked ~ #scrhide_v2:checked ~ #screenshots > .scr:has(> .scrlnk.scrlnk_s1):not(.scr:has(> .scrlnk.scrlnk_s1) ~ .scr) > :nth-child(1 of .scrlnk.scrlnk_s1),
+  #scrhide_s2:checked ~ #scrhide_v0:checked ~ #screenshots > .scr:has(> .scrlnk:not(.scrlnk_v0)):not(.scr:has(> .scrlnk:not(.scrlnk_v0)) ~ .scr) > :nth-child(1 of .scrlnk:not(.scrlnk_v0)),
+  #scrhide_s2:checked ~ #scrhide_v1:checked ~ #screenshots > .scr:has(> .scrlnk:not(.scrlnk_v1)):not(.scr:has(> .scrlnk:not(.scrlnk_v1)) ~ .scr) > :nth-child(1 of .scrlnk:not(.scrlnk_v1)),
+  #scrhide_s2:checked ~ #scrhide_v2:checked ~ #screenshots > .scr:has(> .scrlnk):not(.scr:has(> .scrlnk) ~ .scr) > :nth-child(1 of .scrlnk) {
+    align-self: flex-start;
+    width: 78px !important;
+    height: 30px !important;
+    margin: -71px -88px 0 0 !important;
+    border-radius: 99px !important;
+  }
+}
+
+/* "User options" is folded until its heading is pressed, with no script.
+   The latch: --uo is a registered number whose transition back to 0 is delayed by 100000s. Pressing
+   the heading sets it to 1 at once; when the press ends, the delayed transition keeps it at 1.
+   Pressing again matches the :active rule, which drops the transition and resets it to 0. */
+@property --uo {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.ulistvn:has(> strong:active), .ulistvn:has(> table :focus-visible:not(textarea, input)) {
+  --uo: 1;
+  transition: --uo 0s 0s !important;
+}
+
+.ulistvn:active:not(:has(:active)) {
+  --uo: 0;
+  transition: none !important;
+}
+
+.ulistvn > strong::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: calc((1 - var(--uo)) * 100%);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.ulistvn > span button {
+  pointer-events: auto;
+}
+
+.ulistvn::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 8px;
+  height: 8px;
+  margin-top: calc(var(--uo) * 4px - 3px);
+  border: solid var(--sf-dim, #9aa0a6);
+  border-width: 0 2px 2px 0;
+  rotate: calc(45deg + var(--uo) * 180deg);
+  pointer-events: none;
+}
+
+.ulistvn:hover:not(:has(> table:hover))::before {
+  border-color: #a8c7fa;
+}

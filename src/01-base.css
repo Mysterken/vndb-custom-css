@@ -1,0 +1,514 @@
+/* Shared by every page: colours, type, tabs, boxes, forms and hover states.
+   Files are joined in the order of their numbers, which is also the cascade order. */
+
+/* Colours and type. VNDB styles itself through these variables; the --sf-* ones are the theme's own. */
+html {
+  --bodybg: #121317;
+  --boxbg: transparent;
+  --blendbg: #121317;
+  --tabbg: transparent;
+  --secbg: #1e1f25;
+  --secborder: #34363f;
+  --border: #2a2c34;
+  --maintext: #e3e3e8;
+  --grayedout: #8f929d;
+  --standout: #ff8a80;
+  --link: #a8c7fa;
+  --statok: #81c995;
+  --statnok: #f28b82;
+  --maintitle: #fff;
+  --boxtitle: #f1f1f5;
+  --alttitle: #a9acb8;
+  --diffadd: #1f3a2a;
+  --diffdel: #452527;
+  --warnbg: #3a2424;
+  --warnborder: #7a3b3b;
+  --noticebg: #1b2c38;
+  --noticeborder: #31566e;
+  --helpbutton: #a8c7fa;
+  --sf-surface: #1e1f25;
+  --sf-hover: #282a32;
+  --sf-dim: #b9bcc7;
+  --sf-rail: 290px;
+  --sf-gap: 40px;
+  --sf-w: calc(min(1320px, 100vw - 76px) - var(--sf-rail) - var(--sf-gap));
+  --sf-stage: min(440px, calc(var(--sf-w) * .5625));
+  color-scheme: dark;
+  background: #121317;
+  --sf-strip: 92px ;
+  --footer: #8b8e99 ;
+}
+
+body {
+  background: none !important;
+  font: 14px/1.5 "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Noto Sans", "Noto Sans JP", sans-serif;
+}
+
+#bgright {
+  display: none;
+}
+
+a:hover, .fake_link:hover {
+  border-bottom-color: transparent;
+  color: #d3e3fd;
+}
+
+main h1, main h2 {
+  font-family: inherit;
+}
+
+/* Tabs */
+body > * nav:not(.bottom) {
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+body > * nav > menu > li:not(:first-child) {
+  margin-left: 0 !important;
+}
+
+body > * nav > menu > li > a,
+body > * nav > menu > li.tabselected > a,
+body > * nav > menu > li > a:hover {
+  height: auto !important;
+  margin: 0 24px -1px 0 !important;
+  padding: 8px 0 !important;
+  border: 0;
+  border-bottom: 2px solid transparent !important;
+  background: none !important;
+  color: var(--sf-dim);
+}
+
+body > * nav > menu > li > a:hover {
+  color: #fff;
+}
+
+body > * nav > menu > li.tabselected > a {
+  color: var(--link) !important;
+  border-bottom-color: var(--link) !important;
+}
+
+/* Boxes, forms, tables */
+article {
+  border: 0;
+}
+
+main article {
+  padding: 28px 0 0;
+  margin-bottom: 28px;
+}
+
+main article ~ article {
+  border-top: 1px solid var(--border);
+}
+
+main > article:first-of-type {
+  padding-top: 0;
+}
+
+body > * nav:not(:has(li)):not(:has(h1)) {
+  border: 0;
+}
+
+.homepage {
+  column-gap: 32px;
+}
+
+.homepage article {
+  border-top: 1px solid var(--border);
+  padding: 20px 0 0;
+  margin-bottom: 32px;
+}
+
+.homepage ul {
+  margin-left: 0;
+}
+
+main h1 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+input.text, textarea, select, button, .submit {
+  border-radius: 6px;
+}
+
+table thead td, table thead th {
+  background: none;
+  color: var(--grayedout);
+  font-weight: 500;
+}
+
+table.stripe tbody tr:nth-child(odd):not(.nostripe), table tr.odd {
+  background: none;
+}
+
+main p {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.ivview {
+  z-index: 300;
+  background: var(--sf-surface);
+  border: 1px solid var(--secborder);
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 0 0 100vmax #000b;
+}
+
+.ulist-widget {
+  z-index: 250;
+  background: #000b;
+}
+
+.maintabs-dd > div > div {
+  border-radius: 8px;
+}
+
+body > header .maintabs-dd > div > div {
+  left: 0;
+}
+
+/* option links such as Hide spoilers, Only covers, Short / Medium / Long */
+main p.mainopts > a,
+.browseopts a,
+.browseopts button,
+.browseopts a.optselected,
+.browseopts a:hover,
+.browseopts button:hover,
+.browseopts .optselected {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 3px 12px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: none;
+  color: var(--sf-dim);
+  font-size: 13px;
+}
+
+main p.mainopts > a.checked, .browseopts .optselected {
+  background: #a8c7fa1f !important;
+  border-color: #a8c7fa4d !important;
+  color: var(--link) !important;
+}
+
+/* Hover and keyboard focus, the same everywhere */
+a, button, select, input, textarea, summary, label, .releases tr, .recentvotes tr, #vntags > span {
+  transition: background-color .12s, border-color .12s, color .12s;
+}
+
+button:hover,
+select:hover,
+input.text:hover,
+textarea:hover,
+.submit:hover,
+.ulistvn button.ds:hover,
+.ulistvn select:hover,
+.ulistvn textarea:hover,
+.ulistvn a[href="#"]:hover,
+main p.mainopts > a:hover,
+.browseopts a:hover,
+.browseopts button:hover,
+#tagops label:hover,
+.vnreleases details:hover,
+.reviews > article:hover {
+  border-color: #a8c7fa80 !important;
+}
+
+.recentvotes tbody tr:hover {
+  background: var(--sf-surface);
+}
+
+:focus {
+  outline: none !important;
+}
+
+:focus-visible {
+  outline: 1px solid #a8c7fa99 !important;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 4px #a8c7fa26;
+}
+
+a:focus-visible, summary:focus-visible {
+  border-radius: 4px;
+  background-color: #a8c7fa1f;
+  outline: 0 !important;
+  box-shadow: 0 0 0 3px #a8c7fa1f;
+  color: #d3e3fd;
+}
+
+main nav > menu > li > a:focus-visible {
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(transparent, #a8c7fa1f);
+  box-shadow: none;
+  border-bottom-color: #a8c7fa80 !important;
+}
+
+main nav > menu > li:not(.tabselected) > a:hover {
+  border-bottom-color: #5a5e6b !important;
+}
+
+#screenshots a.scrlnk:focus-visible, .imghover a:focus-visible {
+  box-shadow: 0 0 0 3px #a8c7fa40;
+}
+
+main p.mainopts > a:focus-visible, .browseopts a:focus-visible {
+  border-radius: 99px;
+}
+
+/* releases page: filters on the left, a calm table below */
+article:has(> .browseopts):has(+ .releases_compare) > .browseopts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  text-align: left;
+}
+
+article:has(> .browseopts):has(+ .releases_compare) > .browseopts > a {
+  margin: 0;
+}
+
+article:has(> .browseopts) + .releases_compare {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.releases_compare table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.releases_compare td {
+  padding: 12px 20px 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--sf-dim);
+}
+
+.releases_compare td:last-child {
+  padding-right: 0;
+}
+
+.releases_compare thead td {
+  padding-block: 8px;
+  color: var(--grayedout);
+  font-size: 12px;
+  white-space: nowrap;
+  border-bottom-color: var(--secborder);
+  background: none;
+}
+
+.releases_compare tr > td:first-child {
+  min-width: 210px;
+  font-size: 14px;
+}
+
+.releases_compare tr > td:first-child a {
+  font-weight: 500;
+  color: var(--maintext);
+}
+
+.releases_compare tr > td:first-child a:hover {
+  color: var(--link);
+}
+
+.releases_compare table:not(:has(thead td:nth-child(11))) td:not(:first-child, :last-child) {
+  white-space: nowrap;
+}
+
+.releases_compare tr:not(thead *):hover {
+  background: #17181d;
+}
+
+/* user stats */
+main > #stats {
+  order: -3;
+}
+
+#stats .votestats {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 64px;
+  padding: 0;
+}
+
+.votegraph, .recentvotes {
+  float: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.votegraph {
+  width: 380px;
+}
+
+.recentvotes {
+  flex: 1;
+  min-width: 300px;
+  max-width: 520px;
+}
+
+.votestats thead td {
+  text-align: left;
+  padding: 0 0 8px;
+}
+
+.votegraph tfoot td {
+  text-align: left;
+  padding: 0;
+}
+
+.votegraph tbody, .recentvotes tbody {
+  order: 2;
+}
+
+.recentvotes tfoot {
+  order: 3;
+}
+
+.votegraph td.number {
+  width: 26px;
+  padding-right: 10px;
+  color: var(--grayedout);
+}
+
+.votegraph td.graph {
+  font-size: 12px;
+  color: var(--grayedout);
+}
+
+.votegraph td div {
+  height: 8px;
+  margin: 7px 8px 0 0;
+  background: var(--link);
+  border-radius: 4px;
+}
+
+.recentvotes tr {
+  display: flex;
+  gap: 12px;
+}
+
+.recentvotes tbody tr {
+  border-top: 1px solid var(--border);
+  padding: 5px 0;
+}
+
+.recentvotes td:first-child {
+  flex: 1;
+}
+
+.recentvotes tbody td:nth-child(2) {
+  font-weight: 600;
+  width: 32px;
+  text-align: right;
+}
+
+.recentvotes tbody td:nth-child(3) {
+  color: var(--grayedout);
+}
+
+.vnreleases summary:hover {
+  background: var(--sf-surface);
+}
+
+.vnreleases summary abbr {
+  margin: 0 8px 0 6px;
+}
+
+.vnreleases details summary small, .vnreleases details[open] summary small {
+  display: inline;
+  color: var(--grayedout);
+  font-weight: 400;
+}
+
+.vnreleases .releases, .vnreleases .releases tbody {
+  display: block;
+  width: auto;
+}
+
+.vnreleases .releases tr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 18px;
+  border-top: 1px solid #ffffff0d;
+}
+
+.vnreleases .releases tr:last-child {
+  border-radius: 0 0 10px 10px;
+}
+
+.vnreleases .releases td {
+  display: block;
+  width: auto;
+  padding: 0;
+  text-align: left;
+}
+
+.vnreleases .releases td.tc1 {
+  flex: 0 0 84px;
+  font-size: 13px;
+  color: var(--grayedout);
+  font-variant-numeric: tabular-nums;
+}
+
+.vnreleases .releases td.tc2 {
+  flex: 0 0 48px;
+  font-size: 12px;
+  color: var(--sf-dim);
+}
+
+.vnreleases .releases td.tc3 {
+  flex: 0 0 112px;
+}
+
+.vnreleases .releases td.tc4 {
+  flex: 1;
+  min-width: 0;
+}
+
+.vnreleases .releases td.tc4 a {
+  color: var(--maintext);
+}
+
+.vnreleases .releases tr:hover td.tc4 a {
+  color: var(--link);
+}
+
+.vnreleases .releases tr.mtl td.tc4 a {
+  color: var(--grayedout);
+}
+
+.vnreleases .releases td.tc_icons {
+  flex: 0 0 auto;
+  opacity: .55;
+}
+
+.vnreleases .releases tr:hover td.tc_icons {
+  opacity: 1;
+}
+
+.vnreleases .releases td.tc_rlist {
+  flex: 0 0 84px;
+  text-align: right;
+  font-size: 13px;
+}
+
+.vnreleases .releases td.tc_links {
+  flex: 0 0 34px;
+  text-align: right;
+}

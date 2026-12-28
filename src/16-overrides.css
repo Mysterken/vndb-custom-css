@@ -1,0 +1,443 @@
+/* Rules that only work if they come after the files above: moving them up into their
+   own area would let a later rule of equal strength win over them. */
+
+.ulistvn > strong {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 26px;
+  display: block;
+  float: none;
+  margin: 0;
+  padding: 15px 20px;
+  pointer-events: none;
+  user-select: none;
+}
+
+#vntags > span:hover a {
+  color: #d3e3fd;
+}
+
+.votegraph tfoot {
+  order: 1;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* releases: one card per language, click its title to open or close it */
+.vnreleases details {
+  margin: 0 0 10px;
+  background: #17181d;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.vnreleases summary {
+  box-sizing: border-box;
+  background: none;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.vnstaff summary {
+  background: none;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* staff and characters */
+.releases td {
+  padding: 6px 3px;
+  vertical-align: middle;
+}
+
+.tableopts .maintabs-dd > div > div {
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px #000a;
+}
+
+.vngrid > div:has(> a:focus-visible) {
+  box-shadow: 0 0 0 2px var(--link);
+}
+
+/* Single release page */
+/* notes and pictures on the left, the facts in a column on the right */
+main > article.release {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: 56px;
+  align-items: start;
+  border: 0;
+  padding-top: 0;
+  > p.itemmsg {
+    grid-area: 1 / 2;
+    justify-self: end;
+    float: none;
+    margin: 0;
+    padding: 16px 0 0;
+    font-size: 13px;
+    font-style: normal;
+    &, a {
+      color: var(--grayedout);
+    }
+    a:is(:hover, :focus-visible) {
+      color: var(--link);
+    }
+  }
+  > h1 {
+    grid-area: 1 / 1;
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+  }
+  > h2.alttitle {
+    grid-area: 2 / 1;
+    margin: 6px 0 0;
+    padding: 0;
+    font-size: 17px;
+    color: var(--alttitle);
+  }
+  > .description {
+    grid-area: 3 / 1;
+    box-sizing: border-box;
+    width: auto;
+    max-width: 720px;
+    margin: 28px 0 0 !important;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  > .relimg {
+    grid-area: 4 / 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 24px;
+    margin: 28px 0 0;
+    text-align: left;
+    > div {
+      margin: 0;
+      max-width: 100%;
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 400;
+      color: var(--sf-dim);
+    }
+    .imghover {
+      border-radius: 8px;
+      overflow: hidden;
+    }
+  }
+  > table {
+    grid-area: 3 / 2 / 5 / 3;
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 28px 0 0;
+    border: 0;
+    > tbody {
+      display: flex;
+      flex-direction: column;
+    }
+    > tbody > tr {
+      display: grid;
+      grid-template-columns: 116px minmax(0, 1fr);
+      column-gap: 16px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      background: none;
+      > td {
+        display: block;
+        width: auto;
+        min-width: 0;
+        padding: 0;
+        font-size: 14px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+        &:first-child {
+          color: var(--grayedout);
+          font-size: 13px;
+        }
+      }
+      /* your own status comes first, as on the novel page */
+      &:has(> td.compact) {
+        order: -1;
+        align-items: center;
+        margin-bottom: 14px;
+        padding: 0;
+        border: 0;
+      }
+    }
+    td.titles table, tr.titles table {
+      margin: 0;
+      width: 100%;
+    }
+    tr.title, tr.title > td {
+      background: none;
+    }
+    tr.title > td {
+      padding: 0 0 4px;
+      line-height: 1.55;
+      &:first-child {
+        width: 22px;
+      }
+    }
+    abbr[class*="icon-rt"] {
+      margin-right: 5px;
+    }
+    dl {
+      margin: 0;
+    }
+    dt {
+      margin: 0;
+      padding: 0;
+      font-weight: 400;
+    }
+    dd {
+      margin: 0 0 0 14px;
+    }
+    td.compact select {
+      width: 100%;
+      height: 38px;
+      margin: 0;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: #17181d;
+      color: var(--maintext);
+      font-size: 14px;
+      &:is(:hover, :focus-visible) {
+        border-color: var(--link);
+      }
+    }
+  }
+  &:not(:has(> .description, > .relimg)) {
+    grid-template-columns: minmax(0, 720px) 1fr;
+    > table {
+      grid-area: 3 / 1;
+    }
+  }
+}
+
+@media (max-width: 1050px) {
+  main > article.release {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    column-gap: 32px;
+    > h1 {
+      font-size: 28px;
+    }
+  }
+}
+
+main form section.help.help.help > a:first-child {
+  margin: 0 0 0 12px;
+}
+
+@media (max-width: 640px) {
+  main:has(> article > .vndetails) .chardetails {
+    gap: 14px;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ulistvn:has(a[href="#"]) table {
+    margin-top: 48px;
+  }
+}
+
+.ulistvn > span {
+  position: relative;
+  z-index: 1;
+  margin: 16px 56px 0 0;
+  pointer-events: none;
+}
+
+.ulistvn table {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 !important;
+  padding: calc(var(--uo) * 4px) 20px calc(var(--uo) * 62px) !important;
+  max-height: calc(var(--uo) * 3000px);
+  overflow: hidden;
+  cursor: auto;
+}
+
+/* covers tab: masonry wall; images fill their column at their natural height */
+main .vncovers.vncovers {
+  display: block;
+  columns: 5 220px;
+  column-gap: 18px;
+  margin-top: 24px;
+  > div {
+    position: relative;
+    display: block;
+    break-inside: avoid;
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: #17181d;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px var(--border);
+    transition: box-shadow .12s;
+  }
+  > div:hover {
+    box-shadow: 0 0 0 2px #a8c7fa;
+  }
+  > div > div[style] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 8px;
+    padding-bottom: 12px;
+  }
+  > div > div[style] > .imghover {
+    grid-column: 1 / -1;
+    position: relative;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0;
+    border-radius: 0;
+    background: #0c0d10;
+    overflow: hidden;
+  }
+  .imghover > a:has(img) {
+    display: block;
+    height: auto;
+  }
+  .imghover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: fill;
+  }
+  .imghover:not([open]) > summary {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 7;
+    border: 0;
+  }
+  .vnimagevote {
+    display: grid;
+    position: absolute;
+    place-items: center;
+    box-sizing: border-box;
+    left: 8px;
+    top: 8px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 99px;
+    background: #0c0d10d9;
+    color: #e3e3e8;
+    font-size: 18px;
+    line-height: 1;
+    opacity: 0;
+    transition: opacity .12s;
+  }
+  > div:hover .vnimagevote, .vnimagevote.voted {
+    opacity: 1;
+  }
+  .vnimagevote:hover {
+    background: #2a2c34;
+  }
+  .vnimagevote.voted {
+    color: #f2c94c;
+    text-shadow: none;
+  }
+  > div > div[style] > h3 {
+    order: 1;
+    grid-column: 1;
+    margin: 10px 0 2px 12px;
+  }
+  > div > div[style] > .votes {
+    order: 2;
+    margin: 10px 12px 0 0;
+    > summary {
+      float: none;
+      width: fit-content;
+      margin-left: auto;
+    }
+  }
+  > div > div[style] > .votes[open] {
+    position: absolute;
+    z-index: 3;
+    inset: auto 0 0;
+    box-sizing: border-box;
+    max-height: 60%;
+    margin: 0;
+    padding: 10px 12px 12px;
+    overflow-y: auto;
+    background: #1e1f25;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 20px;
+    scrollbar-width: thin;
+    > summary {
+      position: sticky;
+      top: 0;
+      margin-bottom: 6px;
+      background: #2b3240;
+    }
+  }
+  > div > div[style] > p {
+    order: 3;
+    grid-column: 1 / -1;
+    margin: 0 12px;
+  }
+  > div > div[style] > p + p {
+    margin-top: 8px;
+  }
+  p > abbr {
+    margin-right: 5px;
+    vertical-align: -2px;
+  }
+  p > abbr:first-of-type {
+    margin-left: 4px;
+  }
+}
+
+@media (hover: none) {
+  main .vncovers.vncovers .vnimagevote {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  main .vncovers.vncovers {
+    columns: 2;
+    column-gap: 12px;
+    margin-top: 18px;
+    > div {
+      margin-bottom: 12px;
+    }
+    .vnimagevote {
+      opacity: 1;
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+      left: 6px;
+      top: 6px;
+    }
+    > div > div[style] > h3 {
+      margin-left: 10px;
+    }
+    > div > div[style] > p {
+      margin-inline: 10px;
+    }
+  }
+}

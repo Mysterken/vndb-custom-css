@@ -1,0 +1,321 @@
+/* Single release page. */
+
+main > article.revision + article.release {
+  margin-top: 0;
+}
+
+@media (max-width: 860px) {
+  main > article.release.release {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 20px;
+    > p.itemmsg {
+      order: 9;
+      align-self: flex-start;
+    }
+    > h1 {
+      font-size: 26px;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  /* release rows: name on its own line, details below */
+  .vnreleases .releases.releases tr,
+  main article:has(> .releases) > table.releases.releases > tbody > tr {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 10px 12px;
+    min-height: 0;
+  }
+  .vnreleases .releases.releases tr > td.tc4,
+  main article:has(> .releases) > table.releases.releases > tbody > tr > td.tc4 {
+    order: -1;
+    flex: 0 0 100%;
+    line-height: 1.45;
+  }
+  .vnreleases .releases.releases tr > td:is(.tc3, .tc_icons),
+  main article:has(> .releases) > table.releases.releases > tbody > tr > td:is(.tc3, .tc_icons) {
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+  .vnreleases .releases.releases tr > td.tc_icons,
+  main article:has(> .releases) > table.releases.releases > tbody > tr > td.tc_icons {
+    margin-left: auto;
+  }
+  .vnreleases .releases.releases tr > td.tc_rlist {
+    position: relative;
+    margin-left: auto;
+  }
+  main:has(> article.revision) > #screenshots#screenshots {
+    a.scrlnk > img {
+      top: -9999px !important;
+    }
+  }
+  .vnreleases .releases.releases tr > td.tc_icons {
+    order: 9;
+    flex: 0 0 100%;
+    margin-left: 0;
+    text-align: left;
+  }
+}
+
+@media (max-width: 800px) {
+  body > header > h1, body > header > nav > label {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@media (max-width: 380px) {
+  .ulistvn table td.vote {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 800px) {
+  /* releases tab on phones: one card per release, filters and sorting as swipe rows */
+  article.releases_compare:has(> .browseopts) > .browseopts {
+    flex-wrap: nowrap !important;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    margin-right: -16px !important;
+    padding-right: 16px;
+  }
+  article.releases_compare > .browseopts > a {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 38px;
+    min-width: 44px;
+  }
+  article.releases_compare > .browseopts::before {
+    flex: none;
+    min-width: 64px;
+    font-size: 13px;
+    color: var(--grayedout);
+    content: "Details";
+  }
+  article.releases_compare > .browseopts:nth-of-type(2)::before {
+    content: "";
+  }
+  article.releases_compare > .browseopts:has(> a > [class*="icon-plat"])::before {
+    content: "Platform";
+  }
+  article.releases_compare > .browseopts:has(> a > [class*="icon-lang"])::before {
+    content: "Language";
+  }
+  article.releases_compare:has(> table) {
+    overflow: visible !important;
+  }
+  .releases_compare table, .releases_compare table tbody {
+    display: block;
+    width: auto;
+  }
+  .releases_compare table thead {
+    display: block;
+    margin: 0 -16px 14px 0;
+  }
+  .releases_compare table thead tr {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-right: 16px;
+  }
+  .releases_compare table thead tr::before {
+    content: "Sort by";
+    flex: none;
+    min-width: 64px;
+    font-size: 13px;
+    color: var(--grayedout);
+  }
+  .releases_compare table thead td.key:not(:has(a)) {
+    display: none !important;
+  }
+  .releases_compare table thead td.key {
+    flex: none;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-width: 0;
+    height: 38px;
+    padding: 0 4px 0 14px !important;
+    border: 1px solid var(--secborder);
+    border-radius: 99px;
+    font-size: 13px;
+    color: var(--maintext);
+  }
+  .releases_compare table thead td a {
+    display: grid;
+    place-items: center;
+    min-width: 30px;
+    height: 38px;
+    font-size: 14px;
+    color: var(--maintext);
+  }
+  .releases_compare table thead td:has(a[href*="s=type"])::before {
+    content: "Type";
+  }
+  .releases_compare table thead td:has(a[href*="s=minage"])::before {
+    content: "Age rating";
+  }
+  .releases_compare table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: 14px;
+    margin: 0 0 12px;
+    padding: 14px 16px;
+    background: #17181d;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .releases_compare table tbody tr::before {
+    content: "";
+    order: 2;
+    flex: 0 0 100%;
+  }
+  .releases_compare table tbody tr::after {
+    content: "";
+    order: 4;
+    flex: 0 0 100%;
+  }
+  .releases_compare table tbody td {
+    order: 5;
+    display: block;
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 8px 0 0;
+    padding: 0 !important;
+    border: 0;
+    font-size: 13px;
+    line-height: 20px;
+    white-space: normal !important;
+  }
+  .releases_compare table tbody td:empty {
+    display: none;
+  }
+  .releases_compare table tbody td::before {
+    margin-right: 6px;
+  }
+  .releases_compare table tbody td:first-child {
+    order: 0;
+    flex: 0 0 100%;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 23px;
+  }
+  .releases_compare table tbody td:first-child a {
+    display: block;
+    font-weight: 600;
+  }
+  .releases_compare table tbody td:has(> abbr) {
+    order: 3;
+    min-height: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  .releases_compare table tbody td > br:has(+ abbr) {
+    display: none;
+  }
+  .releases_compare table tbody td:has(> [class*="icon-rt"]) {
+    gap: 6px;
+  }
+  .releases_compare table tbody td > [class*="icon-rt"] {
+    order: -2;
+    margin: 0;
+    translate: 0 -2px;
+  }
+  .releases_compare table tbody td:has(> [class*="icon-rt"])::after {
+    order: -1;
+    content: "Complete";
+  }
+  .releases_compare table tbody td:has(> .icon-rttrial)::after {
+    content: "Trial";
+  }
+  .releases_compare table tbody td:has(> .icon-rtpartial)::after {
+    content: "Partial";
+  }
+  .releases_compare table:has(thead td:nth-child(2) a[href*="s=publication"]) tbody td:nth-child(2),
+  .releases_compare table:has(thead td:nth-child(3) a[href*="s=publication"]) tbody td:nth-child(3),
+  .releases_compare table:has(thead td:nth-child(4) a[href*="s=publication"]) tbody td:nth-child(4) {
+    order: 1;
+  }
+  .releases_compare table:has(thead td:nth-last-child(1) a[href*="s=released"]) tbody td:nth-last-child(1),
+  .releases_compare table:has(thead td:nth-last-child(2) a[href*="s=released"]) tbody td:nth-last-child(2),
+  .releases_compare table:has(thead td:nth-last-child(3) a[href*="s=released"]) tbody td:nth-last-child(3) {
+    order: 1;
+    font-weight: 600;
+  }
+  .releases_compare table:has(thead td:nth-last-child(1) a[href*="s=minage"]) tbody td:nth-last-child(1),
+  .releases_compare table:has(thead td:nth-last-child(2) a[href*="s=minage"]) tbody td:nth-last-child(2),
+  .releases_compare table:has(thead td:nth-last-child(3) a[href*="s=minage"]) tbody td:nth-last-child(3) {
+    order: 1;
+  }
+  .releases_compare table:has(thead td:last-child a[href*="s=notes"]) tbody td:last-child {
+    order: 6;
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    max-height: 150px;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    margin-top: 12px;
+    padding: 10px 0 14px !important;
+    margin-bottom: -8px;
+    mask-image: linear-gradient(#000 calc(100% - 20px), transparent);
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--sf-dim);
+    scrollbar-width: thin;
+  }
+  .releases_compare table:has(thead td:nth-child(2) a[href*="s=resolution"]) tbody td:nth-child(2):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(3) a[href*="s=resolution"]) tbody td:nth-child(3):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(4) a[href*="s=resolution"]) tbody td:nth-child(4):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(5) a[href*="s=resolution"]) tbody td:nth-child(5):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(6) a[href*="s=resolution"]) tbody td:nth-child(6):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(7) a[href*="s=resolution"]) tbody td:nth-child(7):not([colspan], [colspan] ~ td)::before {
+    content: "Resolution";
+    color: var(--grayedout);
+  }
+  .releases_compare table:has(thead td:nth-child(2) a[href*="s=voiced"]) tbody td:nth-child(2):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(3) a[href*="s=voiced"]) tbody td:nth-child(3):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(4) a[href*="s=voiced"]) tbody td:nth-child(4):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(5) a[href*="s=voiced"]) tbody td:nth-child(5):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(6) a[href*="s=voiced"]) tbody td:nth-child(6):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(7) a[href*="s=voiced"]) tbody td:nth-child(7):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(8) a[href*="s=voiced"]) tbody td:nth-child(8):not([colspan], [colspan] ~ td)::before {
+    content: "Voiced";
+    color: var(--grayedout);
+  }
+  .releases_compare table:has(thead td:nth-child(2) a[href*="s=ani_ero"]) tbody td:nth-child(2):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(3) a[href*="s=ani_ero"]) tbody td:nth-child(3):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(4) a[href*="s=ani_ero"]) tbody td:nth-child(4):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(5) a[href*="s=ani_ero"]) tbody td:nth-child(5):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(6) a[href*="s=ani_ero"]) tbody td:nth-child(6):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(7) a[href*="s=ani_ero"]) tbody td:nth-child(7):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(8) a[href*="s=ani_ero"]) tbody td:nth-child(8):not([colspan], [colspan] ~ td)::before,
+  .releases_compare table:has(thead td:nth-child(9) a[href*="s=ani_ero"]) tbody td:nth-child(9):not([colspan], [colspan] ~ td)::before {
+    content: "Animation";
+    color: var(--grayedout);
+  }
+  article:has(> .browseopts:nth-of-type(1) > a:nth-child(5).optselected) + .releases_compare table:has(thead td:nth-child(4) > a:not([href*="s=publication"])):not(:has(thead td:nth-child(3) > a)) tbody td:nth-child(3):not(:has(abbr))::before,
+  article:has(> .browseopts:nth-of-type(1) > a:nth-child(5).optselected) + .releases_compare table:has(thead td:nth-child(5) > a:not([href*="s=publication"])):not(:has(thead td:nth-child(4) > a)) tbody td:nth-child(4):not(:has(abbr))::before,
+  article:has(> .browseopts:nth-of-type(1) > a:nth-child(5).optselected) + .releases_compare table:has(thead td:nth-child(6) > a:not([href*="s=publication"])):not(:has(thead td:nth-child(5) > a)) tbody td:nth-child(5):not(:has(abbr))::before,
+  article:has(> .browseopts:nth-of-type(1) > a:nth-child(5).optselected) + .releases_compare table:has(thead td:nth-child(7) > a:not([href*="s=publication"])):not(:has(thead td:nth-child(6) > a)) tbody td:nth-child(6):not(:has(abbr))::before {
+    content: "Media";
+    color: var(--grayedout);
+  }
+}

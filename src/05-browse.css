@@ -1,0 +1,1572 @@
+/* Browse and search pages. */
+
+/* cards: icons wrap one by one, the date stays in one piece */
+.vncards > div > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  min-height: 120px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  gap: 2px 3px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sf-dim);
+}
+
+/* Browse and search pages */
+main > form:first-child > article:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Browse as a shop window */
+/* title and search on one line, then tabs, then filters */
+:is(article, article > form):has(> fieldset.search) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  text-align: left;
+  gap: 14px 10px;
+}
+
+:is(article, article > form):has(> fieldset.search) > * {
+  flex: 0 0 100%;
+  margin: 0;
+}
+
+fieldset.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 10px;
+  margin: 0;
+  text-align: left;
+}
+
+/* what to search: same underline tabs as everywhere else */
+#searchtabs {
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+#searchtabs a, #searchtabs a:hover, #searchtabs a.sel {
+  margin: 0 0 -1px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--sf-dim);
+  font-size: 14px;
+}
+
+#searchtabs a:hover {
+  color: #fff;
+  border-bottom-color: #5a5e6b;
+}
+
+#searchtabs a.sel {
+  color: var(--link);
+  border-bottom-color: var(--link);
+}
+
+#searchtabs a:focus-visible {
+  outline: 0;
+  background: linear-gradient(transparent, #a8c7fa1f);
+  border-bottom-color: #a8c7fa80;
+}
+
+#searchtabs sup {
+  margin-left: 5px;
+  vertical-align: baseline;
+  font-size: 12px;
+  color: var(--grayedout);
+  font-variant-numeric: tabular-nums;
+}
+
+main fieldset.search > #q {
+  flex: 0 1 520px;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 15px;
+  border-radius: 8px;
+}
+
+main fieldset.search > input.submit {
+  margin: 0;
+  padding: 10px 22px;
+  background: var(--link);
+  border-color: var(--link);
+  color: #0c0d10;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+main fieldset.search > input.submit:hover {
+  background: #c4dafc;
+}
+
+/* filters with the result count on the same line, then A to Z */
+:is(article, article > form):has(> fieldset.search) > .xsearch {
+  order: 1;
+  flex: 0 1 auto;
+  text-align: left;
+}
+
+:is(article, article > form):has(> fieldset.search) .xsearch table {
+  margin: 0;
+}
+
+:is(article, article > form):has(> fieldset.search) > p.center {
+  order: 1;
+  flex: 1 0 auto;
+  text-align: left;
+  font-size: 13px;
+  color: var(--grayedout);
+}
+
+:is(article, article > form):has(> fieldset.search) > p.center input {
+  margin: 0 8px 0 0;
+}
+
+:is(article, article > form):has(> fieldset.search) > .browseopts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 0;
+  text-align: left;
+}
+
+main :is(article, article > form):has(> fieldset.search) > .browseopts :is(a, button) {
+  min-width: 32px;
+  margin: 0;
+  padding: 5px 8px;
+  text-align: center;
+  background: none;
+  border-color: transparent;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+main :is(article, article > form):has(> fieldset.search) > .browseopts :is(a, button):hover {
+  background: var(--sf-hover);
+}
+
+/* results as a table */
+.vnbrowse table, .vnbrowse thead, .vnbrowse tbody {
+  display: block;
+  width: 100%;
+}
+
+.vnbrowse tr {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: none !important;
+}
+
+.vnbrowse thead tr {
+  padding-block: 10px;
+  border-bottom-color: var(--secborder);
+}
+
+.vnbrowse tbody tr:hover, .vnbrowse tbody tr:focus-within {
+  background: #17181d !important;
+}
+
+.vnbrowse tr > td {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  padding: 0 !important;
+  background: none;
+  text-align: left;
+  font-size: 13px;
+  color: var(--sf-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.vnbrowse thead td {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--grayedout);
+  white-space: nowrap;
+}
+
+.vnbrowse tr > td.tc_ulist {
+  width: 20px;
+}
+
+.vnbrowse tr > td.tc_score {
+  width: 64px;
+}
+
+.vnbrowse tr > td.tc_title {
+  flex: 1 1 0;
+  min-width: 160px;
+  font-size: 14px;
+}
+
+.vnbrowse thead td.tc_title {
+  font-size: 12px;
+}
+
+.vnbrowse tbody td.tc_title > a {
+  color: var(--maintext);
+  font-weight: 500;
+}
+
+.vnbrowse tbody td.tc_title > a:hover {
+  color: var(--link);
+}
+
+.vnbrowse tr > td.tc_dev {
+  flex: 0 1 160px;
+  min-width: 100px;
+}
+
+.vnbrowse tr > td.tc_plat {
+  text-align: left !important;
+  flex: 0 1 200px;
+  min-width: 110px;
+  line-height: 20px;
+}
+
+.vnbrowse tr > td.tc_lang {
+  flex: 0 1 176px;
+  min-width: 96px;
+  line-height: 18px;
+}
+
+.vnbrowse td:is(.tc_plat, .tc_lang) abbr {
+  margin: 0 2px 0 0;
+  opacity: .7;
+  transition: opacity .15s;
+}
+
+.vnbrowse tr:is(:hover, :focus-within) td:is(.tc_plat, .tc_lang) abbr {
+  opacity: 1;
+}
+
+.vnbrowse tr > td.tc_rel {
+  width: 82px;
+  white-space: nowrap;
+}
+
+.vnbrowse tr > td:is(.tc_rating, .tc_average) {
+  width: 116px;
+  white-space: nowrap;
+}
+
+.vnbrowse tbody td.tc_rating {
+  color: var(--maintext);
+  font-weight: 600;
+}
+
+.vnbrowse td small {
+  font-weight: 400;
+  color: var(--grayedout);
+}
+
+.vncards > div > div:nth-child(2) > a:first-of-type {
+  order: -2;
+  flex: 1 1 calc(100% - 40px);
+  margin: 0 0 4px;
+}
+
+.vncards > div > div:nth-child(2) > span {
+  order: -1;
+  align-self: flex-start;
+}
+
+.vncards > div > div:nth-child(2) > br, .vngrid > div > a > br {
+  display: none;
+}
+
+.vncards > div > div:nth-child(2) > abbr:has(+ :not(abbr)),
+.vngrid > div > a > abbr:has(+ :not(abbr)) {
+  margin-right: 5px;
+}
+
+.vncards > div > div:nth-child(2) > a:not(:first-of-type) {
+  display: inline;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--sf-dim);
+}
+
+.vngrid > div > a > :is(span:first-child, table) {
+  flex: 0 0 100%;
+}
+
+.vngrid > div > a > table > tbody {
+  display: table;
+  width: 100%;
+}
+
+.vngrid > div > a > :is(abbr, span:not(:first-child)) {
+  display: none;
+}
+
+.vncards > div > div:nth-child(2) > table {
+  flex: 0 0 100%;
+  padding-top: 2px;
+  display: block;
+}
+
+.vngrid > div:hover > a, .vngrid > div > a:focus-visible {
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.vngrid > div:hover > a > abbr, .vngrid > div > a:focus-visible > abbr {
+  display: inline-block;
+}
+
+.vngrid > div:hover > a > span:not(:first-child),
+.vngrid > div > a:focus-visible > span:not(:first-child) {
+  display: inline;
+}
+
+.vngrid > div:hover > a > table, .vngrid > div > a:focus-visible > table {
+  display: block;
+}
+
+nav:not(:has(li, article, a)) {
+  border: 0 !important;
+}
+
+main #searchtabs sup.standout {
+  font-weight: 400;
+  color: var(--grayedout) !important;
+}
+
+.vnbrowse tr > td.tc_rating ~ td.tc_average {
+  width: 66px;
+}
+
+.vnbrowse tr > td.tc_length {
+  width: 96px;
+}
+
+@media (max-width: 1150px) {
+  .vnbrowse tr:has(> .tc_average):has(> .tc_dev) {
+    gap: 10px;
+  }
+  .vnbrowse tr > td.tc_plat {
+    min-width: 80px;
+  }
+  .vnbrowse tr > td.tc_lang {
+    min-width: 64px;
+  }
+}
+
+/* on the other tabs the search form sits inside the box: let its parts join the same line-up */
+article > form:has(> fieldset.search) {
+  display: contents;
+}
+
+article:has(> form > fieldset.search) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 10px;
+  text-align: left;
+}
+
+article:has(> form > fieldset.search) > h1 {
+  flex: 1 1 260px;
+  margin: 0;
+  font-size: 28px;
+  line-height: 42px;
+  letter-spacing: -.01em;
+}
+
+article:has(> form > fieldset.search) > p.mainopts {
+  order: 1;
+  float: none;
+  margin: 0;
+}
+
+main article:has(> form > fieldset.search) #searchtabs {
+  order: 1;
+}
+
+article:has(> form > fieldset.search):has(> p.mainopts) > h1 {
+  flex: 1 1 auto;
+}
+
+:is(article, article > form):has(> fieldset.search) > h1 {
+  flex: 1 1 260px;
+  font-size: 28px;
+  line-height: 42px;
+  letter-spacing: -.01em;
+}
+
+:is(article, article > form):has(> fieldset.search) > fieldset.search {
+  display: contents;
+}
+
+:is(article, article > form):has(> fieldset.search) #searchtabs {
+  order: 1;
+}
+
+:is(article, article > form):has(> fieldset.search) > :is(.xsearch, p.center) {
+  order: 2;
+}
+
+:is(article, article > form):has(> fieldset.search) > .browseopts {
+  order: 3;
+}
+
+main :is(article, article > form):has(> fieldset.search) #q {
+  flex: 0 1 380px;
+}
+
+/* cover view: cover on top, title, date and rating under it like a price line */
+main > form:has(fieldset.search, button[name="l"]) > .vngrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 28px 20px;
+  padding-top: 24px;
+  > div {
+    display: block;
+    aspect-ratio: auto;
+    overflow: visible;
+    border-radius: 0;
+    background-color: transparent;
+    background-size: 0 0;
+    box-shadow: none;
+  }
+  > div::before {
+    content: "";
+    display: block;
+    aspect-ratio: 5 / 7;
+    margin-bottom: 78px;
+    border-radius: 10px;
+    background: #1a1b21 center top / cover no-repeat;
+    background-image: inherit;
+    box-shadow: 0 0 0 1px #ffffff14, 0 8px 20px #0006;
+    transition: box-shadow .18s ease-out, filter .18s ease-out;
+  }
+  > div:hover::before, > div:has(> a:focus-visible)::before {
+    box-shadow: 0 0 0 2px #a8c7fa99, 0 14px 30px #000a;
+    filter: brightness(1.06);
+  }
+  > div:has(> a:focus-visible) {
+    box-shadow: none;
+  }
+  > div > a, > div:hover > a, > div.noimage > a, > div > a:focus-visible {
+    position: absolute;
+    inset: 0;
+    padding: 0 4px;
+    align-items: center;
+    align-content: flex-end;
+    gap: 2px 3px;
+    background: none;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--sf-dim);
+  }
+  > div > a > span:first-child,
+  > div:hover > a > span:first-child,
+  > div > a:focus-visible > span:first-child {
+    height: 38px;
+    margin: 12px 0 4px;
+    -webkit-line-clamp: 2;
+    font-size: 14px;
+    line-height: 19px;
+    font-weight: 600;
+    color: var(--maintext);
+    text-shadow: none;
+  }
+  > div:hover > a > span:first-child {
+    color: var(--link);
+  }
+  > div > a > table, > div:hover > a > table, > div > a:focus-visible > table {
+    display: block;
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    font-size: 12px;
+    line-height: 18px;
+  }
+  > div > a > table td:last-child {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--link);
+  }
+  > div > a > table small {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--grayedout);
+  }
+  > div > a > table:not(:has(tr + tr)) td:first-child {
+    display: none;
+  }
+  /* platforms and languages slide in over the cover */
+  > div > a > abbr {
+    order: -1;
+    translate: 3px -4px;
+  }
+  > div:hover::after, > div:has(> a:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 78px;
+    border-radius: 10px;
+    background: linear-gradient(transparent 35%, #000000e0);
+    pointer-events: none;
+  }
+  > div > a {
+    z-index: 1;
+  }
+  /* extra columns switched on: let the text grow, icons stay under it */
+  > div:has(> a > :is(table:has(tr + tr), span ~ span))::before {
+    margin-bottom: 0;
+  }
+  > div:has(> a > :is(table:has(tr + tr), span ~ span)) {
+    &::after {
+      background: none;
+    }
+    > a, &:hover > a, > a:focus-visible {
+      position: relative !important;
+      align-content: flex-start !important;
+    }
+    > a > abbr {
+      order: 0;
+      display: inline-block;
+      translate: none;
+    }
+    > a > table {
+      flex: 0 0 100%;
+      display: table;
+    }
+  }
+}
+
+@media (min-width: 760px) {
+  /* first page: the top three as feature banners, each on its own blurred cover */
+  main > form:has(fieldset.search, button[name="l"]):has(.browsetabs > li:first-child > a.highlightselected) > .vngrid:has(> div:nth-child(9)) {
+    grid-template-columns: repeat(4, 1fr);
+    > div:nth-child(-n+3) {
+      overflow: hidden;
+      border-radius: 14px;
+      background-color: #17181d;
+      box-shadow: 0 0 0 1px #ffffff14;
+      transition: box-shadow .18s ease-out;
+    }
+    > div:nth-child(-n+3):is(:hover, :has(> a:focus-visible)) {
+      box-shadow: 0 0 0 2px #a8c7fa99, 0 14px 30px #000a;
+    }
+    > div:nth-child(1) {
+      --p: 32px;
+      --w: 236px;
+      grid-area: 1 / 1 / 2 / -1;
+      height: 380px;
+    }
+    > div:nth-child(2) {
+      --p: 18px;
+      --w: 108px;
+      grid-area: 2 / 1 / 3 / 3;
+      height: 190px;
+    }
+    > div:nth-child(3) {
+      --p: 18px;
+      --w: 108px;
+      grid-area: 2 / 3 / 3 / 5;
+      height: 190px;
+    }
+    > div:nth-child(-n+3)::before, > div:nth-child(-n+3):is(:hover, :has(> a:focus-visible))::before {
+      position: absolute;
+      inset: -40px;
+      aspect-ratio: auto;
+      margin: 0;
+      border-radius: 0;
+      background-position: center 30%;
+      box-shadow: none;
+      filter: blur(26px) brightness(.32) saturate(1.35);
+    }
+    > div:nth-child(-n+3)::after, > div:nth-child(-n+3):is(:hover, :has(> a:focus-visible))::after {
+      content: "";
+      position: absolute;
+      inset: var(--p) auto var(--p) var(--p);
+      width: var(--w);
+      border-radius: 8px;
+      background: #1a1b21 center top / cover no-repeat;
+      background-image: inherit;
+      box-shadow: 0 10px 28px #0009;
+      pointer-events: none;
+    }
+    > div:nth-child(-n+3) > a, > div:nth-child(-n+3):hover > a, > div:nth-child(-n+3) > a:focus-visible {
+      position: absolute !important;
+      inset: 0;
+      padding: var(--p) var(--p) var(--p) calc(var(--w) + var(--p) * 1.9);
+      align-content: center !important;
+      font-size: 13px;
+      line-height: 20px;
+      color: #d3d6df;
+    }
+    > div:nth-child(-n+3) > a > abbr {
+      order: 0;
+      display: inline-block;
+      translate: none;
+    }
+    > div:nth-child(-n+3) > a > span:first-child,
+    > div:nth-child(-n+3):hover > a > span:first-child,
+    > div:nth-child(-n+3) > a:focus-visible > span:first-child {
+      height: auto;
+      margin: 0 0 6px;
+      padding-right: 24px;
+      font-size: 15px;
+      line-height: 1.3;
+      color: #fff;
+    }
+    > div:nth-child(-n+3) > a > table {
+      flex: 0 0 100%;
+      margin: 4px 0 0 !important;
+    }
+    > div:nth-child(-n+3) > a > table td:last-child {
+      font-size: 14px;
+      line-height: 20px;
+      text-align: left;
+      color: #c4dafc;
+    }
+    > div:nth-child(-n+3) > a > table small {
+      font-size: 12px;
+      color: #c3c7d2;
+    }
+    > div:nth-child(1) > a > span:first-child,
+    > div:nth-child(1):hover > a > span:first-child,
+    > div:nth-child(1) > a:focus-visible > span:first-child {
+      margin-bottom: 14px;
+      font-size: 32px;
+      line-height: 1.2;
+      letter-spacing: -.01em;
+      -webkit-line-clamp: 4;
+      text-wrap: balance;
+    }
+    > div:nth-child(-n+3) > a > table tr:only-child td:last-child {
+      font-size: 18px;
+      line-height: 24px;
+    }
+    > div:nth-child(1) > a > table tr:only-child td:last-child {
+      font-size: 34px;
+      line-height: 46px;
+    }
+    > div:nth-child(1) > a > table small {
+      font-size: 14px;
+    }
+    /* the small two leave the icons to the hover, they have little room */
+    > div:nth-child(n+2):nth-child(-n+3) > a > abbr {
+      display: none;
+    }
+  }
+}
+
+@media (min-width: 1240px) {
+  main > form:has(fieldset.search, button[name="l"]):has(.browsetabs > li:first-child > a.highlightselected) > .vngrid:has(> div:nth-child(9)) {
+    grid-template-columns: repeat(6, 1fr);
+    > div:nth-child(1) {
+      grid-area: 1 / 1 / 3 / 5;
+      height: 400px;
+    }
+    > div:nth-child(2) {
+      grid-area: 1 / 5 / 2 / 7;
+    }
+    > div:nth-child(3) {
+      grid-area: 2 / 5 / 3 / 7;
+      margin-top: -8px;
+    }
+  }
+}
+
+@media (min-width: 1100px) {
+  /* Search tabs: filters in one side panel, results beside it */
+  /* Nested filters need the width, so the page goes back to one column for those. */
+  :is(:is(main, main > form):has(> article:first-child #searchtabs), main > form:has(> article:first-child button[name="l"])):has(.xsearch):not(:has(.xsearch .lines)) {
+    --head: 118px;
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    grid-template-rows: var(--head) auto auto 1fr auto auto;
+    column-gap: 36px;
+    /* the line under the tabs runs across both columns */
+    &::before {
+      content: "";
+      grid-area: 1 / 1 / 2 / -1;
+      box-sizing: border-box;
+      height: 94px;
+      border-bottom: 1px solid var(--border);
+      pointer-events: none;
+    }
+    > * {
+      grid-column: 2;
+      margin-block: 0;
+    }
+    > nav {
+      grid-row: 3;
+      align-self: start;
+    }
+    > article:not(:first-child) {
+      grid-row: 2;
+      padding: 0 0 16px;
+      border: 0;
+      > h1 {
+        font-size: 16px;
+      }
+    }
+    > nav + article:not(:first-child) {
+      grid-row: 4;
+      min-width: 0;
+      padding: 0;
+    }
+    > nav.bottom {
+      grid-row: 5;
+      margin-top: 20px;
+    }
+    > footer {
+      grid-area: 6 / 1 / 7 / -1;
+    }
+    > article:first-child {
+      grid-area: 1 / 1 / 6 / 2;
+      align-self: start;
+      position: relative;
+      z-index: 1;
+      gap: 0;
+      padding: 0;
+      margin: 0 0 28px;
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: var(--head) 0 0;
+        background: #17181d;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+      > h1 {
+        flex: 0 0 100%;
+        margin: 0 0 14px;
+        white-space: nowrap;
+      }
+      #searchtabs {
+        flex: none;
+        flex-wrap: nowrap;
+        width: max-content;
+        height: 38px;
+        margin: 0 0 24px;
+        border: 0;
+        order: 0 !important;
+        a {
+          white-space: nowrap;
+        }
+      }
+      /* search field and its button read as one control */
+      #q {
+        order: 1;
+        flex: 1 1 0;
+        width: 0;
+        height: 38px;
+        box-sizing: border-box;
+        margin: 12px 0 12px 12px !important;
+        padding: 0 12px;
+        font-size: 14px;
+        border-radius: 8px 0 0 8px;
+      }
+      fieldset.search > input.submit {
+        order: 1;
+        height: 38px;
+        margin: 12px 12px 12px 0;
+        padding: 0 12px;
+        border: 1px solid var(--border);
+        border-left: 0;
+        border-radius: 0 8px 8px 0;
+        background: var(--sf-surface);
+        color: var(--maintext);
+        font-size: 13px;
+        font-weight: 500;
+      }
+      fieldset.search > input.submit:hover {
+        background: var(--sf-hover);
+      }
+      /* filters: one flush row each, a set one turns blue */
+      .xsearch {
+        order: 2;
+        flex: 0 0 100%;
+        display: block;
+        position: relative;
+        max-width: none;
+        margin: 0;
+      }
+      .xsearch :is(table, tbody, tr, td) {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        text-align: left;
+      }
+      .xsearch td > small, .xsearch tr > td:first-child > small {
+        display: none;
+      }
+      .xsearch button {
+        box-sizing: border-box;
+        min-height: 42px;
+        margin: 0;
+        padding: 0 14px;
+        border: 0;
+        border-top: 1px solid var(--border);
+        border-radius: 0;
+        background: none;
+        font-size: 14px;
+        color: var(--maintext);
+      }
+      .xsearch button small {
+        color: var(--maintext);
+      }
+      .xsearch td button {
+        width: 100% !important;
+        text-align: left;
+      }
+      .xsearch button:hover {
+        background: var(--sf-hover);
+      }
+      .xsearch button:focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: -2px;
+      }
+      .xsearch .field:not(:has(> span > small)) {
+        color: var(--link);
+        background: #a8c7fa14;
+        box-shadow: inset 2px 0 var(--link);
+      }
+      .xsearch .field:not(:has(> span > small)):hover {
+        background: #a8c7fa24;
+      }
+      .xsearch td:last-child > button:last-child {
+        font-size: 18px;
+        color: var(--sf-dim);
+        text-align: center;
+      }
+      .xsearch .xsearch > button {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        width: 46px;
+        padding: 0;
+        display: grid;
+        place-content: center;
+        border-right: 1px solid var(--border);
+        color: var(--sf-dim);
+      }
+      .xsearch tr:first-child > td:first-child > button {
+        padding-left: 60px;
+      }
+      /* the one main button closes the filters, the count sits under it */
+      p.center {
+        order: 3;
+        flex: 0 0 100%;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 12px 12px 14px;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        font-size: 13px;
+        color: var(--sf-dim);
+        font-variant-numeric: tabular-nums;
+      }
+      p.center input {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        height: 38px;
+        margin: 0 0 10px;
+        padding: 0;
+        border: 0;
+        border-radius: 8px;
+        background: var(--link);
+        color: #0c0d10;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      p.center input:hover {
+        background: #c4dafc;
+      }
+      .browseopts {
+        order: 4;
+        flex: 0 0 100%;
+        box-sizing: border-box;
+        display: flex;
+        gap: 2px;
+        margin: 0;
+        padding: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .browseopts button {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 30px;
+        margin: 0;
+        padding: 0;
+        border-radius: 6px;
+        font-size: 13px;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .browseopts:has(> :nth-child(9)) {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+      }
+    }
+    /* keep the filters in view while the results scroll, when the whole panel fits */
+    @media (min-height: 800px) {
+      &:not(:has(.xsearch .field:nth-of-type(8))) > article:first-child {
+        position: sticky;
+        top: calc(16px - var(--head));
+      }
+    }
+    > .vngrid {
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+    &:has(.browsetabs > li:first-child > a.highlightselected) > .vngrid:has(> div:nth-child(9)) {
+      grid-template-columns: repeat(5, 1fr);
+      > div:nth-child(1) {
+        --p: 24px;
+        --w: 208px;
+        grid-area: 1 / 1 / 3 / 4;
+        height: 340px;
+      }
+      > div:nth-child(2) {
+        grid-area: 1 / 4 / 2 / 6;
+        height: 160px;
+      }
+      > div:nth-child(3) {
+        grid-area: 2 / 4 / 3 / 6;
+        height: 160px;
+        margin-top: -8px;
+      }
+      > div:nth-child(2), > div:nth-child(3) {
+        --p: 16px;
+        --w: 90px ;
+      }
+      > div:nth-child(1) > a > span:first-child {
+        font-size: 26px !important;
+      }
+      @media (max-width: 1320px) {
+        grid-template-columns: repeat(4, 1fr);
+        > div:nth-child(1) {
+          grid-area: 1 / 1 / 2 / -1;
+        }
+        > div:nth-child(2) {
+          grid-area: 2 / 1 / 3 / 3;
+        }
+        > div:nth-child(3) {
+          grid-area: 2 / 3 / 3 / 5;
+          margin-top: 0;
+        }
+      }
+    }
+    > .vngrid {
+      padding-top: 24px !important;
+    }
+  }
+}
+
+main > form:has(fieldset.search, button[name="l"]) > .vngrid > div > a > span:first-child {
+  padding-bottom: .14em;
+  box-sizing: content-box;
+}
+
+main > form:has(fieldset.search, button[name="l"]) > .vngrid > div:nth-child(-n+3) > a > span:first-child {
+  box-sizing: border-box;
+}
+
+@media (min-width: 1100px) {
+  main > form:has(fieldset.search, button[name="l"]) > .vnbrowse:has(.tc_dev, .tc_length, .tc_average) {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #4a4d59 transparent;
+    tr {
+      box-sizing: border-box;
+      min-width: 960px;
+    }
+  }
+}
+
+/* Results on the other search tabs */
+/* releases, tags, traits and characters as tables: the name leads, the rest lines up on the right */
+main article:is(:has(> .releases), .taglist, .charb, .staffroles) > table {
+  &, > thead, > tbody {
+    display: block;
+    width: 100%;
+  }
+}
+
+main article:is(:has(> .releases), .taglist, .charb, .staffroles) > table tr {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+  background: none !important;
+}
+
+main article:is(:has(> .releases), .taglist, .charb, .staffroles) > table thead tr {
+  border-bottom-color: var(--secborder);
+}
+
+main article:is(:has(> .releases), .taglist, .charb, .staffroles) > table tbody tr:is(:hover, :focus-within) {
+  background: #17181d !important;
+}
+
+main article:is(:has(> .releases), .taglist, .charb, .staffroles) > table tr > td {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  padding: 0 !important;
+  background: none;
+  text-align: left;
+  font-size: 13px;
+  color: var(--sf-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+main article:is(:has(> .releases), .taglist, .charb, .staffroles) > table thead td {
+  font-size: 12px;
+  color: var(--grayedout);
+  white-space: nowrap;
+}
+
+main article:is(:has(> .releases), .taglist, .charb, .staffroles) > table abbr[title] {
+  text-decoration: none;
+}
+
+main article:has(> .releases) > .releases tr > td.tc4 {
+  order: 1;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+main article:has(> .releases) > .releases tr > td.tc3 {
+  order: 2;
+  width: 130px;
+  line-height: 18px;
+}
+
+main article:has(> .releases) > .releases tr > td.tc_icons {
+  order: 3;
+  width: 112px;
+  line-height: 18px;
+}
+
+main article:has(> .releases) > .releases tr > td.tc2 {
+  order: 4;
+  width: 64px;
+}
+
+main article:has(> .releases) > .releases tr > td.tc1 {
+  order: 5;
+  width: 82px;
+}
+
+main article:has(> .releases) > .releases tr > td:is(.tc_rlist, .tc5) {
+  order: 6;
+  width: 76px;
+  text-align: right;
+}
+
+main article:has(> .releases) > .releases tr > td:is(.tc_links, .tc6) {
+  order: 7;
+  width: 36px;
+  text-align: right;
+}
+
+main article:has(> .releases) > .releases tbody td.tc4 {
+  font-size: 14px;
+  color: var(--grayedout);
+}
+
+main article:has(> .releases) > .releases tbody tr:not(.mtl) td.tc4 > a {
+  color: var(--maintext);
+  font-weight: 500;
+}
+
+main article:has(> .releases) > .releases tbody tr td.tc4 > a:hover {
+  color: var(--link);
+}
+
+main article:has(> .releases) > .releases :is(.tc3, .tc_icons) abbr {
+  margin: 0 2px 0 0;
+  opacity: .75;
+  transition: opacity .15s;
+}
+
+main article:has(> .releases) > .releases tr:is(:hover, :focus-within) :is(.tc3, .tc_icons) abbr {
+  opacity: 1;
+}
+
+main article:has(> .releases) > .releases .releaseero {
+  margin-right: 5px;
+}
+
+main .browse.taglist > .stripe tr > td.tc3 {
+  order: 1;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+main .browse.taglist > .stripe tr > td.tc2 {
+  order: 2;
+  width: 80px;
+  text-align: right;
+}
+
+main .browse.taglist > .stripe tr > td.tc1 {
+  order: 3;
+  width: 120px;
+  text-align: right;
+}
+
+main .browse.taglist > .stripe tbody td.tc3 {
+  font-size: 14px;
+}
+
+main .browse.taglist > .stripe tbody td.tc3 > a {
+  color: var(--maintext);
+  font-weight: 500;
+  &:hover {
+    color: var(--link);
+  }
+}
+
+main .browse.taglist > .stripe tbody td.tc3 > small {
+  margin-left: 6px;
+  font-size: 12px;
+  color: var(--grayedout);
+  &:first-child {
+    margin-left: 0;
+  }
+}
+
+main .browse.charb > .stripe tr > td.tc1 {
+  width: 18px;
+}
+
+main .browse.charb > .stripe tr > td.tc2 {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+}
+
+main .browse.charb > .stripe td.tc2 > a {
+  flex: 0 0 34%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--maintext);
+  font-weight: 500;
+  &:hover {
+    color: var(--link);
+  }
+}
+
+main .browse.charb > .stripe td.tc2 > small {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  color: var(--grayedout);
+  a:hover {
+    color: var(--link);
+  }
+}
+
+/* producers and staff: tidy columns of names */
+main:has(#searchtabs) > :is(.producerbrowse, .staffbrowse) {
+  > h1 {
+    display: none;
+  }
+  > ul {
+    column-width: 240px;
+    column-gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    min-height: 38px;
+    margin: 0;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    break-inside: avoid;
+    &:is(:hover, :focus-within) {
+      background: #17181d;
+    }
+  }
+  li > abbr {
+    flex: none;
+    margin: 0;
+    opacity: .8;
+  }
+  li > a {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--maintext);
+    &:hover {
+      color: var(--link);
+    }
+  }
+}
+
+/* characters as cards */
+main > form > .charbcard {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  padding-top: 24px !important;
+}
+
+main > form > .charbcard > div {
+  min-width: 0;
+  padding: 12px;
+  gap: 14px;
+  background: #17181d;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  &:is(:hover, :focus-within) {
+    background: var(--sf-surface);
+    border-color: #a8c7fa80;
+  }
+  > div:first-child {
+    display: grid;
+    place-content: center;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--sf-surface);
+    font-size: 12px;
+    color: var(--grayedout);
+  }
+  .imghover {
+    width: 90px !important;
+    height: 120px !important;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+  > div:nth-child(2) {
+    min-width: 0;
+    padding: 0;
+    line-height: 20px;
+  }
+  > div:nth-child(2) > a {
+    color: var(--maintext);
+    font-size: 15px;
+    font-weight: 600;
+    &:hover {
+      color: var(--link);
+    }
+  }
+  small {
+    font-size: 13px;
+    color: var(--grayedout);
+    a:hover {
+      color: var(--link);
+    }
+  }
+}
+
+/* characters as a gallery, the name under each picture */
+main > form > .charbgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 28px 20px;
+  padding-top: 24px !important;
+}
+
+main > form > .charbgrid > a {
+  display: block;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  background-size: 0 0;
+  opacity: 1;
+  text-align: left;
+  border: 0;
+  border-radius: 8px;
+  &::before {
+    content: "";
+    display: block;
+    aspect-ratio: 4 / 5;
+    border-radius: 8px;
+    background-color: var(--sf-surface);
+    background-image: inherit;
+    background-size: cover;
+    background-position: top;
+    box-shadow: 0 0 0 1px var(--border);
+    transition: box-shadow .15s;
+  }
+  &:is(:hover, :focus-visible) {
+    outline: 0;
+    &::before {
+      box-shadow: 0 0 0 2px var(--link);
+    }
+    > span {
+      color: var(--link);
+    }
+  }
+  > span {
+    margin: 0;
+    padding: 10px 4px 0;
+    background: none;
+    font-size: 14px;
+    line-height: 19px;
+    font-weight: 600;
+    color: var(--maintext);
+    overflow-wrap: anywhere;
+  }
+}
+
+/* tag and trait trees: one list per group, counts at the right edge */
+main:has(#searchtabs, .tagtree) .tagtree {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 32px 28px;
+  margin: 0;
+  padding: 0;
+  li {
+    float: none;
+    width: auto;
+    margin: 0;
+    font-size: 0;
+  }
+  li > a {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  li > small {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--grayedout);
+    font-variant-numeric: tabular-nums;
+  }
+  > li, li li {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 0 10px;
+  }
+  > li > a {
+    padding: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--maintext);
+  }
+  > li > ul {
+    flex: 0 0 100%;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--secborder);
+  }
+  li li {
+    gap: 0;
+    box-sizing: border-box;
+    min-height: 36px;
+    padding: 8px 0 7px;
+    border-bottom: 1px solid var(--border);
+    &:is(:hover, :focus-within) {
+      background: #17181d;
+      box-shadow: -8px 0 #17181d, 8px 0 #17181d;
+    }
+  }
+  li li > a {
+    color: var(--maintext);
+  }
+  li li > small {
+    margin-left: 10px;
+  }
+  li li > a[style] {
+    font-style: normal !important;
+    font-size: 13px;
+    color: var(--sf-dim);
+  }
+  li li:has(> a[style]) {
+    border-bottom: 0;
+  }
+  a:hover {
+    color: var(--link) !important;
+  }
+}
+
+/* the three short lists below the trees */
+main:has(#searchtabs) > .threelayout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  > article {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+    gap: 0 10px;
+  }
+  > article > h1 {
+    flex: 1 1 0;
+    margin: 0;
+    font-size: 18px;
+    line-height: 40px;
+  }
+  > article > p.mainopts {
+    order: 1;
+    float: none;
+    margin: 0;
+  }
+  > article > ul {
+    order: 2;
+    flex: 0 0 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--secborder);
+  }
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    padding: 8px 0 7px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--grayedout);
+    font-variant-numeric: tabular-nums;
+    &:is(:hover, :focus-within) {
+      background: #17181d;
+      box-shadow: -8px 0 #17181d, 8px 0 #17181d;
+    }
+  }
+  li > a {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 14px;
+    color: var(--maintext);
+    &:hover {
+      color: var(--link);
+    }
+  }
+  li > small {
+    margin-right: -6px;
+  }
+  li > abbr {
+    order: 1;
+    flex: none;
+    text-decoration: none;
+    color: var(--grayedout);
+  }
+  li:has(> br) {
+    display: block;
+    padding-top: 12px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    br {
+      display: none;
+    }
+    a {
+      font-size: 13px;
+      color: var(--sf-dim);
+    }
+  }
+}
+
+/* the small choices above the full tag and trait lists */
+article:has(> form > fieldset.search) > p.browseopts {
+  order: 2;
+  flex: 0 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-right: 18px;
+  > a {
+    margin: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .browse > .releases tr > td:is(.tc_icons, .tc_rlist, .tc5) {
+    display: none;
+  }
+  main article:has(> .releases) > .releases tr > td.tc3 {
+    width: 90px;
+  }
+}
+
+main > article:has(#searchtabs) + article:has(> .tagtree) {
+  border-top: 0;
+  padding-top: 0;
+}
+
+main article:has(> .releases) > .releases td:is(.tc_rlist, .tc_links) ul {
+  text-align: left;
+  padding: 4px;
+  border-radius: 8px;
+  a {
+    padding: 6px 10px;
+    border-radius: 5px;
+    color: var(--maintext);
+  }
+}
+
+@media (max-width: 1280px) {
+  main article:has(> .releases) > .releases {
+    tr {
+      gap: 10px;
+    }
+    tr > td.tc3 {
+      width: 96px;
+    }
+    tr > td.tc_icons {
+      width: 76px;
+    }
+    tr > td:is(.tc_rlist, .tc5) {
+      width: 48px;
+    }
+    tr > td.tc2 {
+      width: 60px;
+    }
+  }
+}

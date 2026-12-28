@@ -1,0 +1,461 @@
+/* Adding and editing entries, and writing reviews. */
+
+/* edit pages and other forms: each group on its own card, roomy inputs */
+main form:not(.ulistvn) fieldset.form {
+  margin: 0 0 16px;
+  padding: 20px 24px 20px 184px;
+  background: #17181d;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+main form:not(.ulistvn) fieldset.form > legend {
+  float: left;
+  width: calc(100% + 160px);
+  margin: 0 0 14px -160px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--boxtitle);
+}
+
+main form:not(.ulistvn) fieldset.form > legend + * {
+  clear: both;
+}
+
+main form:not(.ulistvn) fieldset.form > fieldset {
+  margin-bottom: 14px;
+}
+
+main form:not(.ulistvn) fieldset.form > fieldset:last-child {
+  margin-bottom: 0;
+}
+
+main form:not(.ulistvn) fieldset.form > label:not(.check),
+main form:not(.ulistvn) fieldset.form > fieldset > label:not(.check) {
+  box-sizing: border-box;
+  width: 160px;
+  margin-left: -160px;
+  padding: 7px 14px 0 0;
+  color: var(--sf-dim);
+}
+
+main form:not(.ulistvn) fieldset.form table.full,
+main form:not(.ulistvn) fieldset.form fieldset.full {
+  margin-left: -160px;
+}
+
+main form:not(.ulistvn) fieldset.form section.help {
+  margin-left: -160px;
+  padding: 12px 14px;
+  border-radius: 8px;
+}
+
+main form:not(.ulistvn) :is(input[type=text], input[type=password], input[type=email], input[type=number], input.text, select, textarea) {
+  box-sizing: border-box;
+  margin: 2px 0;
+  padding: 7px 10px;
+  background: #121317;
+  border: 1px solid var(--secborder);
+  border-radius: 8px;
+  font: inherit;
+  line-height: 1.35;
+}
+
+main form:not(.ulistvn) :is(button, input[type=button], .submit, input[type=submit]) {
+  margin: 2px 3px 2px 0;
+  padding: 7px 14px;
+  background: var(--sf-surface);
+  border: 1px solid var(--secborder);
+  border-radius: 8px;
+  font: inherit;
+  line-height: 1.35;
+}
+
+main form:not(.ulistvn) button.ds {
+  padding-right: 32px;
+}
+
+main form:not(.ulistvn) button.ds > svg:last-child {
+  top: 0;
+  bottom: 0;
+  right: 9px;
+  margin-block: auto;
+}
+
+main form:not(.ulistvn) button.icon {
+  padding: 5px 8px;
+}
+
+main form:not(.ulistvn) :is(input, select, textarea, button):is(:hover, :focus) {
+  border-color: #a8c7fa80;
+}
+
+main form:not(.ulistvn) :is(input[type=checkbox], input[type=radio]) {
+  border: 1px solid #5a5e6b;
+  border-radius: 4px;
+  background: #121317;
+}
+
+main form:not(.ulistvn) input[type=radio] {
+  border-radius: 50%;
+}
+
+main form:not(.ulistvn) :is(input[type=checkbox], input[type=radio]):checked {
+  border-color: var(--link);
+}
+
+main form:not(.ulistvn) :is(input[type=checkbox], input[type=radio]):checked::before {
+  background-color: var(--link);
+}
+
+main form:not(.ulistvn) fieldset.form td {
+  padding: 4px 12px 4px 0;
+  vertical-align: middle;
+}
+
+main form:not(.ulistvn) article.submit {
+  padding-top: 20px;
+}
+
+main form:not(.ulistvn) article.submit input[type=submit] {
+  padding: 9px 26px;
+  background: var(--link);
+  border-color: var(--link);
+  color: #0c0d10;
+  font-weight: 600;
+}
+
+main .notice, main .warning {
+  box-sizing: border-box;
+  width: auto;
+  max-width: none;
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+}
+
+@media (max-width: 800px) {
+  main form:not(.ulistvn) fieldset.form {
+    padding: 16px;
+  }
+  main form:not(.ulistvn) fieldset.form > legend,
+  main form:not(.ulistvn) fieldset.form > label:not(.check),
+  main form:not(.ulistvn) fieldset.form > fieldset > label:not(.check),
+  main form:not(.ulistvn) fieldset.form table.full,
+  main form:not(.ulistvn) fieldset.form fieldset.full {
+    float: none;
+    margin-left: 0;
+    width: auto;
+  }
+}
+
+/* Adding and editing entries, writing a review */
+main:has(> div > form article.submit .textpreview):not(:has(> .thread)),
+main:has(> div:first-child > form fieldset.form a[href^="/v"]),
+main:has(> article > .notice):has(> div > form article.submit):not(:has(> .thread)) {
+  > article > h1, > div:first-child > form h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+  }
+  form fieldset {
+    min-width: 0;
+  }
+  /* choices next to each other need air; hints stay quiet */
+  fieldset.form {
+    label.check {
+      margin-right: 14px;
+    }
+    > fieldset > p:not(.invalid, .linkradio):not(:has(input, button, label, select)) {
+      max-width: 820px;
+      margin-top: 4px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--sf-dim);
+    }
+  }
+  fieldset.form .textpreview {
+    width: 100%;
+    box-sizing: border-box;
+    textarea {
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+  }
+  input[type=file]::file-selector-button {
+    margin: 0 12px 0 0;
+    padding: 7px 14px;
+    border: 1px solid var(--secborder);
+    border-radius: 8px;
+    background: var(--sf-surface);
+    color: var(--maintext);
+    font: inherit;
+    cursor: pointer;
+  }
+  > article > .notice {
+    background: #17181d;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--sf-dim);
+    > h2 {
+      font-size: 14px;
+      color: var(--maintext);
+    }
+  }
+  /* new entries have nothing beside them, so the form keeps to a readable width */
+  &:not(:has(> .history)) > :is(article, div) {
+    max-width: 1040px;
+  }
+  /* what you changed and Submit in one slim bar */
+  article.submit:has(> .textpreview) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+    align-items: end;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    border-radius: 12px;
+    text-align: left;
+    > .textpreview {
+      grid-column: 1;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      > div:first-child {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--sf-dim);
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        max-width: none;
+        height: 56px;
+        min-height: 56px;
+        margin: 6px 0 0;
+        transition: height .15s ease-out;
+      }
+    }
+    &:focus-within textarea {
+      height: 120px;
+    }
+    > input[type=submit] {
+      grid-area: 1 / 2;
+      margin: 0;
+    }
+    > .spinner {
+      grid-area: 1 / 2;
+      align-self: start;
+      justify-self: center;
+    }
+    > .spinner.invisible {
+      display: none;
+    }
+    > .formerror {
+      grid-column: 1 / -1;
+      margin: 0;
+    }
+  }
+  article.submit:not(:has(> .textpreview)) {
+    padding: 16px 24px;
+    text-align: right;
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  article.submit textarea {
+    transition: none !important;
+  }
+}
+
+@media (min-width: 1380px) {
+  /* wide windows: the form on the left, rules and latest edits beside it */
+  main:has(> div > form article.submit .textpreview):has(> article.history):not(:has(> .thread)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 312px;
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 36px;
+    align-items: start;
+    > article:has(> h1) {
+      display: contents;
+      > * {
+        grid-column: 1 / -1;
+        margin-bottom: 20px;
+      }
+      > .notice {
+        grid-area: 2 / 2;
+        margin: 0 0 20px;
+      }
+    }
+    > div:has(> form) {
+      grid-area: 2 / 1 / 4 / 2;
+      min-width: 0;
+      > form > fieldset > nav:first-child {
+        margin-top: 0;
+      }
+      > form > fieldset > article:first-child {
+        border-top: 0;
+        margin-top: 0;
+        padding-top: 0;
+      }
+    }
+    > footer {
+      grid-column: 1 / -1;
+    }
+    > article.history.history {
+      grid-area: 3 / 2;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      thead {
+        display: none;
+      }
+      table, tbody {
+        display: block;
+        width: 100%;
+        min-width: 0;
+      }
+      tbody tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        padding: 10px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 0;
+      }
+      tbody tr > td:nth-child(n) {
+        display: block;
+        width: auto !important;
+        min-width: 0;
+        max-width: 100%;
+        padding: 0;
+        border: 0;
+        text-align: left;
+        white-space: normal;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      tbody tr > td.tc1_2:nth-child(n), tbody tr > td.tc2:nth-child(n) {
+        margin-right: 10px;
+      }
+      tbody tr > td.tc4:nth-child(n) {
+        flex: 0 0 100%;
+        margin-top: 2px;
+        overflow-wrap: anywhere;
+        > a {
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1379px) {
+  /* smaller windows: the latest edits scroll in place instead of pushing the form down */
+  main:has(> div > form article.submit .textpreview):not(:has(> .thread)) > article.history {
+    max-height: 236px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #4a4d59 transparent;
+  }
+}
+
+@media (max-width: 800px) {
+  main:has(> div > form article.submit) > div > form > fieldset fieldset.form {
+    min-width: 0;
+    > legend {
+      float: left;
+      width: 100%;
+      margin: 0 0 12px;
+    }
+    table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    :is(input, select, textarea, .textpreview) {
+      max-width: 100%;
+    }
+    td :is(input, select) {
+      max-width: none;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  main:has(> div > form article.submit .textpreview):not(:has(> .thread)) {
+    > article:has(> h1) {
+      padding-top: 20px;
+    }
+    article.submit:has(> .textpreview) {
+      grid-template-columns: minmax(0, 1fr) !important;
+      > input[type=submit] {
+        grid-area: auto !important;
+        width: 100% !important;
+      }
+    }
+    > article.history.history {
+      thead {
+        display: none;
+      }
+      table, tbody {
+        display: block;
+        width: 100%;
+        min-width: 0;
+      }
+      tbody tr {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      tbody tr > td:nth-child(n) {
+        display: block;
+        width: auto !important;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        text-align: left;
+        white-space: normal;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      tbody tr > td.tc1_2:nth-child(n), tbody tr > td.tc2:nth-child(n) {
+        margin-right: 10px;
+      }
+      tbody tr > td.tc4:nth-child(n) {
+        flex: 0 0 100%;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+}
+
+/* a wrong field keeps its red border */
+form.invalid-form :is(input, textarea, select, button).invalid {
+  border-color: #ff8a80 !important;
+}
+
+main form section.help.help.help {
+  background: #1e1f25;
+  border-color: #34363f;
+  border-radius: 8px;
+  padding: 14px 16px;
+  line-height: 1.55;
+}
+
+@media (max-width: 800px) {
+  main form section.help.help.help {
+    margin-left: 0 !important;
+    max-width: 100% !important;
+  }
+  main form article.submit:has(> .textpreview) {
+    position: static !important;
+    box-shadow: none !important;
+  }
+}
