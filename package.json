@@ -1,0 +1,15 @@
+{
+  "name": "vndb-custom-css",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A dark, roomy custom CSS theme for VNDB",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "postcss": "8.5.35"
+  }
+}
