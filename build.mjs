@@ -83,11 +83,13 @@ const source = fs.readdirSync('src')
   .join('\n');
 
 const readable = `/* VNDB Storefront, built from src/ (MIT license) */\n\n${forDevices(source)}`;
-const outputs = {
-  'dist/vndb.css': readable,
-  'dist/vndb.min.css': minify(postcss.parse(readable, { from: 'dist/vndb.css' })),
-};
+// The minified file is only made from CSS that already parses and balances.
+const outputs = { 'dist/vndb.css': readable };
+if (!problems(readable, false).length) {
+  outputs['dist/vndb.min.css'] = minify(postcss.parse(readable));
+}
 
+fs.rmSync('dist', { recursive: true, force: true });
 fs.mkdirSync('dist', { recursive: true });
 let failed = false;
 for (const [file, css] of Object.entries(outputs)) {
@@ -95,7 +97,6 @@ for (const [file, css] of Object.entries(outputs)) {
   for (const problem of found) console.error(`${file}: ${problem}`);
   if (found.length) {
     failed = true;
-    fs.rmSync(file, { force: true });
   } else {
     fs.writeFileSync(file, css);
     console.log(`${file}: ${Buffer.byteLength(css)} bytes`);
