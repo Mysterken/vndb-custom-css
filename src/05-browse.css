@@ -880,6 +880,10 @@ main > form:has(fieldset.search, button[name="l"]) > .vngrid {
       .xsearch tr:first-child > td:first-child > button {
         padding-left: 60px;
       }
+      /* signed out there is no save button to leave room for */
+      .xsearch .xsearch:not(:has(> button)) tr:first-child > td:first-child > button {
+        padding-left: 14px;
+      }
       /* the one main button closes the filters, the count sits under it */
       p.center {
         order: 3;

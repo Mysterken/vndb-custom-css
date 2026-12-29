@@ -105,6 +105,16 @@
       }
     }
   }
+  /* signed out there is no save button before the table, so the fields must not be pulled left over it */
+  .xsearch .xsearch:not(:has(> button)) > table tr {
+    > td:first-child {
+      padding-left: 0;
+    }
+    > td:last-child:not(:first-child) {
+      flex-basis: 100%;
+      margin-left: 0;
+    }
+  }
   /* covers: two per row */
   .vngrid.vngrid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
