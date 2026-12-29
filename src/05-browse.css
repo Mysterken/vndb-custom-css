@@ -285,6 +285,11 @@ main :is(article, article > form):has(> fieldset.search) > .browseopts :is(a, bu
   margin: 0 0 4px;
 }
 
+/* signed out there is no list button before the title: take the whole row, so no icon moves up beside it */
+.vncards > div > div:nth-child(2) > a:first-of-type:first-child {
+  flex-basis: 100%;
+}
+
 .vncards > div > div:nth-child(2) > span {
   order: -1;
   align-self: flex-start;
