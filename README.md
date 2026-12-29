@@ -10,6 +10,8 @@ This is an unofficial project. It is not affiliated with or endorsed by VNDB.
 ## Pictures
 
 All pictures are of signed-out pages. Left is plain VNDB, right is the theme.
+Signed in, the theme also styles your list buttons and options, which these
+signed-out pictures do not show.
 
 ### Visual novel page
 
