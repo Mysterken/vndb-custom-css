@@ -40,9 +40,25 @@ signed-out pictures do not show.
 
 ### Phone, upright
 
+Both sides show one full phone screen: plain VNDB shrinks its desktop page to fit.
+
+**Visual novel page**
+
 | Before | After |
 | --- | --- |
-| ![Phone, plain VNDB](screenshots/phone-before.png) | ![Phone with the theme](screenshots/phone-after.png) |
+| <img src="screenshots/phone-novel-before.png" width="360" alt="Visual novel page on a phone in plain VNDB: the whole desktop layout with tiny text"> | <img src="screenshots/phone-novel-after.png" width="360" alt="Visual novel page on a phone with the theme: large cover, title and tabs"> |
+
+**Cover cards**
+
+| Before | After |
+| --- | --- |
+| <img src="screenshots/phone-cards-before.png" width="360" alt="Cover cards on a phone in plain VNDB: a long column of tiny rows"> | <img src="screenshots/phone-cards-after.png" width="360" alt="Cover cards on a phone with the theme: one large card per game"> |
+
+**Browse**
+
+| Before | After |
+| --- | --- |
+| <img src="screenshots/phone-browse-before.png" width="360" alt="Browse page on a phone in plain VNDB: filters and results in tiny text"> | <img src="screenshots/phone-browse-after.png" width="360" alt="Browse page on a phone with the theme: large search box, tabs, filters and results"> |
 
 ### Phone, sideways
 
