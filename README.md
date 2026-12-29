@@ -5,6 +5,8 @@ replaces the sidebar with top bars, lays the visual novel page out like a store
 page, and adds layouts for phones and tablets. No script or browser extension is
 needed: VNDB's own Custom CSS box is enough.
 
+**[Copy the theme](https://mysterken.github.io/vndb-custom-css/)** | [Install steps](#install)
+
 This is an unofficial project. It is not affiliated with or endorsed by VNDB.
 
 ## Pictures
@@ -74,10 +76,11 @@ Both sides show one full phone screen: plain VNDB shrinks its desktop page to fi
 
 ## Install
 
-1. Download [vndb.min.css](https://github.com/Mysterken/vndb-custom-css/releases/latest/download/vndb.min.css)
-   (or pick a version on the [Releases page](https://github.com/Mysterken/vndb-custom-css/releases)).
+1. Open https://mysterken.github.io/vndb-custom-css/ and press **Copy the theme**.
+   Or download [vndb.min.css](https://github.com/Mysterken/vndb-custom-css/releases/latest/download/vndb.min.css)
+   (other versions are on the [Releases page](https://github.com/Mysterken/vndb-custom-css/releases)) and copy all of it.
 2. On VNDB, open your profile, then **Edit**, then **Custom CSS**.
-3. Paste the whole file into the box and save.
+3. Paste it into the box and save.
 
 To remove it, empty the box and save again.
 
@@ -111,6 +114,14 @@ paste). The build fails if the output has something VNDB would remove
 (backslashes, `@import`, `@charset`, `@font-face`, `javascript:`, `expression(`,
 `binding:`), if braces do not balance, or if the minified file is over VNDB's
 256 KB limit. Built files are not kept in the repository; releases carry them.
+
+The page with the copy button is in `site/`. GitHub Pages publishes it with the
+file of the latest release. To try it, build the theme, put the page together and
+serve `dist/site` with any local web server:
+
+```sh
+node site/assemble.mjs dist/vndb.min.css 0.0.0
+```
 
 ## Contributing
 
